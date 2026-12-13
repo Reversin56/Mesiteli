@@ -1505,11 +1505,14 @@ function stopMus(instant){
 /* ── озвучка реплик: очередь по порядку ── */
 let VO=null, voQueue=[], voToken=0;
 let musDuck=null, musWas=null;
+/* в мини-играх реплики идут без конца — там музыку глушим чуть-чуть, иначе её не слышно */
+function duckK(){ try{ const m=document.getElementById('mg'), z=document.getElementById('otz');
+  if(window.__inMG||(m&&m.classList.contains('on')&&!m.classList.contains('ended'))||(z&&z.classList.contains('on'))) return 0.75; }catch(e){} return 0.3; }
 function duckMus(on){                        // музыка тише, пока говорят
   if(!MUS) return;
   clearInterval(musDuck);
   if(on && musWas===null) musWas=MUS.volume;
-  const to = on ? (musWas!==null?musWas:MUS.volume)*0.3 : (musWas!==null?musWas:0.42);
+  const to = on ? (musWas!==null?musWas:MUS.volume)*duckK() : (musWas!==null?musWas:0.42);
   const from=MUS.volume, ticks=8, dv=(to-from)/ticks; let n=0;
   musDuck=setInterval(()=>{
     if(!MUS){ clearInterval(musDuck); return; }
@@ -4573,6 +4576,7 @@ wires(my,F,fin){
     const m=terms.reduce((b,m)=>{ const dd=Math.hypot(m.x-d.x,(m.y-d.y)*1.6); return dd<b.d?{m,d:dd}:b; },{d:.14}).m;
     if(!m) return; if(m.c===d.e.c){ d.e.ok=1; d.e.to=m; done++; sfxPick(); if(done>=3) over(true); }
     else { T-=1.2; flash(F,pick(o.badTexts||[o.badText||'КОРОТНУЛО']),'#e0644c'); sfxLose(); F.m.classList.remove('shock'); void F.m.offsetWidth; F.m.classList.add('shock'); { const z=document.createElement('img'); z.className='wzap'; z.src=BOY+'a1_pasha-hit.webp'; A.appendChild(z); setTimeout(()=>z.remove(),900); } ly.classList.remove('spark'); void ly.offsetWidth; ly.classList.add('spark'); A.classList.remove('shk'); void A.offsetWidth; A.classList.add('shk'); } };
+  A.onpointerup=A.onpointercancel=rel;   /* отпустил провод — проверяем клемму */
   const over=ok=>{ k++; if(ok){ good++; ly.classList.add('lit'); flash(F,o.okText||'ДА БУДЕТ СВЕТ','#9fe060'); sfxBonus(); } else flash(F,'ПАША ЁБНУЛСЯ','#e0644c');
     wait=1.1; F.sc.textContent=good+' / '+need+'  ·  люстр: '+(n-k); };
   setup(); F.sc.textContent='0 / '+need+'  ·  люстр: '+n;
@@ -6716,7 +6720,7 @@ function musRamp(to,sec){
 const _duckMus0=duckMus;
 duckMus=function(on){
   if(musBase===null) return _duckMus0(on);
-  clearInterval(musDuckI); const to=on?0.3:1, from=musDuckK; let n=0;
+  clearInterval(musDuckI); const to=on?duckK():1, from=musDuckK; let n=0;
   musDuckI=setInterval(()=>{ n++; musDuckK=from+(to-from)*n/6; musApply(); if(n>=6) clearInterval(musDuckI); },40);
 };
 const _fadeMus0=fadeMus;
@@ -7212,8 +7216,8 @@ S2(()=>statScreen());
           const w=MUSMAP[st]; if(w && w!=='s2_mg' && MUSIC[w]){ MUSKEY=null; playMus(w); } },1800); } } },250);
     return true;
   }
-  const _run=MG.run; MG.run=function(o){ mgOn(); return _run.apply(this,arguments); };
-  const _otz=OTZ.start; OTZ.start=function(cb){ mgOn(); return _otz.apply(this,arguments); };
+  const _run=MG.run; MG.run=function(o){ mgOn(); window.__inMG=1; const r=_run.apply(this,arguments); Promise.resolve(r).then(()=>{ window.__inMG=0; },()=>{ window.__inMG=0; }); return r; };
+  const _otz=OTZ.start; OTZ.start=function(cb){ mgOn(); window.__inMG=1; return _otz.call(this,function(){ window.__inMG=0; return cb&&cb.apply(this,arguments); }); };
 })();
 /* №2 «Предательство»: весь акт 3 до общего сбора + после массовой битвы (Н.О. улетает, ВВ убегает) */
 (function(){
