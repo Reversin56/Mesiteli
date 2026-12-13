@@ -4369,7 +4369,7 @@ function slur(t,lvl){ if(!lvl) return t; let seed=t.length*7+lvl; const r=()=>{ 
     return y; });
   let out=w.join(' '); if(lvl>=3) out=out.replace(/[.!?»]*$/,'')+'… бл…'; return out; }
 window.slur2=(t,l)=>slur(t,l);
-const WINST=['Красава, сука','Заебись!','Ебать ты машина','Охуенно','Порвал, блять'], LOSEST=['Отпиздили','Разъебался. Ты лох','Позорище, блять','Слился, сука','Хуйня, переделывай'];
+const WINST=['Красава, сука','Заебись!','Ебать ты машина','Охуенно','Разнёс, сука'], LOSEST=['Отпиздили','Разъебался. Ты лох','Позорище, блять','Слился, сука','Хуйня, переделывай'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function linesFor(o){ if(o.lines) return o.lines; const k=Object.keys(MGL).find(k=>(o.title||'').startsWith(k)); return k?MGL[k]:null; }
 function frame(o){
