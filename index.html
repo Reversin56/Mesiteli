@@ -1401,11 +1401,12 @@ const IMG={};
 for(const k in ART){ IMG[k]=new Image(); }
   (function warm(){
     const keys=Object.keys(ART); let n=0;
-    function chunk(){
-      for(let i=0;i<12 && n<keys.length;i++,n++){ const k=keys[n]; IMG[k].src=ART[k]; }
-      if(n<keys.length) setTimeout(chunk, 60);
-    }
-    if(!S2ONLY) setTimeout(chunk, 400);
+    /* по две картинки за раз: на мобильном интернете иначе музыка не успевает загрузиться */
+    function one(){ if(n>=keys.length) return; const k=keys[n++], im=IMG[k];
+      if(im.src || (window.__s2play && !/^(s2|son)/.test(k))){ setTimeout(one,0); return; }   /* во 2-й серии картинки 1-й не качаем */
+      let ok=false; const go=()=>{ if(ok) return; ok=true; setTimeout(one,30); };
+      im.onload=im.onerror=go; setTimeout(go,8000); im.src=ART[k]; }
+    if(!S2ONLY) setTimeout(()=>{ one(); one(); }, 1500);
   })();
 
 /* звук */
@@ -1485,7 +1486,7 @@ function fadeMus(seconds){
   musFade=setInterval(()=>{
     if(!MUS){ clearInterval(musFade); return; }
     const v=MUS.volume-dv;
-    if(v<=0.005){ clearInterval(musFade); try{ MUS.volume=0; MUS.pause(); }catch(e){} MUS=null; }   // ключ держим, чтобы трек не поднялся заново
+    if(v<=0.005){ clearInterval(musFade); try{ MUS.volume=0; MUS.pause(); const a=MUS; setTimeout(()=>{ try{ if(a!==MUS){ a.removeAttribute('src'); a.load(); } }catch(e){} },100); }catch(e){} MUS=null; }   // и не докачиваем заглохший трек   // ключ держим, чтобы трек не поднялся заново
     else { try{ MUS.volume=v; }catch(e){} }
   }, step*1000);
 }
@@ -1494,11 +1495,11 @@ function stopMus(instant){
   const old=MUS; MUS=null;
   if(!old) return;
   clearInterval(musFade);
-  if(instant){ try{ old.pause(); }catch(e){} return; }
+  if(instant){ try{ old.pause(); old.removeAttribute('src'); old.load(); }catch(e){} return; }
   let v=old.volume;
   const t=setInterval(()=>{
     v-=0.05;
-    if(v<=0){ clearInterval(t); try{ old.pause(); }catch(e){} }
+    if(v<=0){ clearInterval(t); try{ old.pause(); if(old!==MUS){ old.removeAttribute('src'); old.load(); } }catch(e){} }
     else { try{ old.volume=v; }catch(e){} }
   },50);
 }
@@ -7267,12 +7268,20 @@ S2(()=>statScreen());
 ['menu','cred','komanda'].forEach(k=>{ MUSIC[k]='mus/'+k+'.mp3'; });
 /* если браузер не дал треку стартовать (автоплей), запускаем его при первом же касании */
 function musWake(){ try{ if(MUTED) return; if(typeof AC!=='undefined' && AC && AC.state!=='running') AC.resume(); if(MUS && MUS.paused && MUSKEY) MUS.play().catch(()=>{}); }catch(e){} }
-document.addEventListener('pointerdown',musWake,true);
+['pointerdown','pointerup','touchend','click'].forEach(ev=>document.addEventListener(ev,musWake,true));   /* на телефоне звук разрешают только касание-отпускание */
 /* вернулись в приложение (телефон ставил звук на паузу в фоне) — музыка продолжает играть */
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(musWake,150); });
 addEventListener('pageshow',()=>setTimeout(musWake,150)); addEventListener('focus',()=>setTimeout(musWake,150));
 /* после боя с Андреем (лежит, выбор «убить/пощадить») — без тишины: сразу трек «Предательство», он же тянется в акт 3 */
 (function(){ const a=LABELS['s2-akt3']; for(let i=a-1;i>a-4 && !MUSMAP[i];i--) MUSMAP[i]='s2_predatel'; })();
+
+/* серия 2: заранее подгружаем музыку (сначала мини-игры), по одному файлу, чтобы трек успел скачаться до старта */
+(function(){ let started=false; const ORD=['s2_mg'];   /* только трек мини-игр: остальное играет долго и успевает докачаться */
+  function pre(){ if(started) return; started=true; let i=0; (function next(){ if(i>=ORD.length) return; const key=ORD[i++], u=MUSIC[key]; if(!u || /^blob:/.test(u)){ next(); return; }
+      const BLOB=key==='s2_mg';   /* трек мини-игр держим в памяти: мини-игра короткая, ждать загрузку некогда */
+      try{ fetch(u,{cache:'force-cache'}).then(r=>{ if(!r.ok) throw 0; return BLOB?r.blob():r.arrayBuffer(); }).then(x=>{ if(BLOB&&x&&x.size>10000) MUSIC[key]=URL.createObjectURL(x); setTimeout(next,50); },()=>setTimeout(next,50)); }catch(e){ next(); } })(); }
+  const _g=goStep; goStep=function(i){ try{ if(LABELS['s2-start']!=null && i>=LABELS['s2-start']){ window.__s2play=1; setTimeout(pre,800); } }catch(e){} return _g.apply(this,arguments); };
+})();
 
 
 
