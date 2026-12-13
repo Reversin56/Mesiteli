@@ -1646,7 +1646,13 @@ function show(id){
 }
 
 /* состояние прохождения */
-const SAVE='mesiteli_final_v3';
+/* сохранение у каждого Telegram-аккаунта своё (на одном телефоне их может быть несколько) */
+const CSAVE='mesiteli_final_v3';                        // ключ в облаке Telegram: оно и так у каждого своё
+const SAVE=(function(){ let uid=''; try{ const u=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user; uid=u&&u.id?String(u.id):''; }catch(e){}
+  if(!uid) return CSAVE;
+  const U=CSAVE+'_u'+uid;
+  try{ if(!localStorage.getItem(U)){ const old=localStorage.getItem(CSAVE); if(old){ localStorage.setItem(U,old); localStorage.removeItem(CSAVE); } } }catch(e){}   // старый общий сейв достаётся первому вошедшему
+  return U; })();
 function freshST(){ return { step:0, alive:{seryoga:true,misha:true},
                              lied:false, talons:0, drops:0, shoes:null }; }
 let ST=freshST();
@@ -1669,16 +1675,16 @@ function saveST(){
     if(best!==null){ ST.lbl=best; ST.off=ST.step-LABELS[best]; }
     ST.ts=Date.now();
     const j=JSON.stringify(ST); localStorage.setItem(SAVE, j);
-    if(TGC){ clearTimeout(cloudT); cloudT=setTimeout(()=>{ try{ TGC.setItem(SAVE, j, ()=>{}); }catch(e){} }, 600); }
+    if(TGC){ clearTimeout(cloudT); cloudT=setTimeout(()=>{ try{ TGC.setItem(CSAVE, j, ()=>{}); }catch(e){} }, 600); }
   }catch(e){}
 }
 /* где продолжать: по метке, если она есть */
 function resumeStep(o){ if(o.lbl && LABELS[o.lbl]!=null){ const i=LABELS[o.lbl]+(o.off||0); if(i<STEPS.length) return i; } return o.step; }
 function cloudLoad(cb){
   if(!TGC){ cb(null); return; }
-  try{ TGC.getItem(SAVE,(err,v)=>{ if(err||!v){ cb(null); return; } try{ cb(JSON.parse(v)); }catch(e){ cb(null); } }); }catch(e){ cb(null); }
+  try{ TGC.getItem(CSAVE,(err,v)=>{ if(err||!v){ cb(null); return; } try{ cb(JSON.parse(v)); }catch(e){ cb(null); } }); }catch(e){ cb(null); }
 }
-function wipeST(){ try{ localStorage.removeItem(SAVE); if(TGC) TGC.removeItem(SAVE,()=>{}); }catch(e){} }
+function wipeST(){ try{ localStorage.removeItem(SAVE); if(TGC) TGC.removeItem(CSAVE,()=>{}); }catch(e){} }
 
 /* ══════════ пауза: ⌂ в углу открывает меню паузы (бой тоже замирает) ══════════ */
 (function(){
