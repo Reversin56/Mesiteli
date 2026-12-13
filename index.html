@@ -7282,6 +7282,8 @@ addEventListener('pageshow',()=>setTimeout(musWake,150)); addEventListener('focu
       try{ fetch(u,{cache:'force-cache'}).then(r=>{ if(!r.ok) throw 0; return BLOB?r.blob():r.arrayBuffer(); }).then(x=>{ if(BLOB&&x&&x.size>10000) MUSIC[key]=URL.createObjectURL(x); setTimeout(next,50); },()=>setTimeout(next,50)); }catch(e){ next(); } })(); }
   const _g=goStep; goStep=function(i){ try{ if(LABELS['s2-start']!=null && i>=LABELS['s2-start']){ window.__s2play=1; setTimeout(pre,800); } }catch(e){} return _g.apply(this,arguments); };
 })();
+/* сцены после титров (морг, агенты, дверь Гоши) — трек главного меню, как в самом начале игры; сон и статистика остаются на «Cloudy Daydream» */
+(function(){ MUSIC.s2_talony='mus/menu.mp3'; MUSMAP[STEPS.length-2]='s2_talony'; })();
 
 
 
