@@ -102,7 +102,7 @@ function front(f){
 /* ══ 3.5 Этажи-уроки ══ */
 L('s3-etazhi');
 S2(()=>sc3('s3-t-vv-bashnya',T3.lift,{trans:'Центр. Лифт',btn:'Ехать',go:()=>mg3({type:'lift',title:'Лифт',floor:37,noGrade:1,cash:100},()=>next())}));
-S2(()=>sc3('s3-okno-v-dubai',T3.him_vhod,{trans:'Этаж 37. Химия',btn:'Держаться'}));
+S2(()=>sc3('s3-okno-v-dubai',T3.him_vhod,{trans:'Этаж 37. Химия',btn:'Держаться',go:()=>{ s3().heart=1; saveST(); next(); },np:next}));
 S2(()=>{ const team=['pasha','andrey'].concat(inTeam('danya')?['danya']:[]);
   fight3({title:'Химия',arena:'a3_arv-himiya',team,hp:7,survive:40,survMax:8,survRate:1.5,noObs:1,cash:300,
     adds:['bab','prob'],add:{bab:babka({tint:TINT.acid,n:'Бабка-лаборантка',spd:.1}),prob:foe('a1_himiya',{tint:TINT.acid,n:'«Я не на химии»',hp:4,shoot:2.4})},addBul:{col:'#9fe060'},
@@ -143,7 +143,7 @@ function gas(G){ const host=document.getElementById('arc'); ARC3.flash(G,'ГАЗ
   let ok=false; b.onpointerdown=e=>{ e.preventDefault(); e.stopPropagation(); ok=true; b.remove(); ARC3.pop(G,G.me.x,G.me.y-G.me.h,'НАДЕЛ','#9fe060'); };
   host.appendChild(b); const st=ARC3.state();
   setTimeout(()=>{ b.remove(); G.gas=0; if(!ok&&ARC3.state()===st&&!G.over){ ARC3.hurt(G,1,true); ARC3.pop(G,G.me.x,G.me.y-G.me.h,'НАДЫШАЛСЯ','#e0644c'); } },2200); }
-S2(()=>sc3('sk-zavuch',T3.obzh_win,{btn:'Наверх'}));
+S2(()=>sc3('sk-zavuch',T3.obzh_win,{btn:'Наверх',go:()=>{ s3().heart=1; saveST(); next(); },np:next}));
 
 /* ══ 3.6 Бухгалтерия: Н.О. ══ */
 L('s3-no');
@@ -294,7 +294,7 @@ function ending(){ const s=s3(); const core=['pasha','andrey','danya','seryoga',
   if(deadA.length) return {k:'pochti',liv,deadF,deadA};
   return {k:'vse',liv,deadF,deadA}; }
 const vlist=ks=>{ const v=ks.map(k=>VS[k]).filter(Boolean); return v.length>1?v.slice(0,-1).join(', ')+' и '+v[v.length-1]:(v[0]||''); };
-const tostK=()=>['danya','seryoga','misha','senya','andrey','artyom','pasha'].find(k=>alive(k))||'pasha';
+const tostK=()=>['danya','seryoga','misha','senya','andrey','artyom','pasha'].find(k=>alive(k)&&(k==='andrey'||k==='pasha'||s3().team.includes(k)))||'pasha';
 S2(()=>{ const s=s3(), E=ending(); s.ending=E.k; saveST();
   const dead=E.deadF.concat(E.deadA); const m={veschi:vlist(dead),tost:NM[tostK()],kto:NM[E.liv[0]]};
   let img='s3-dacha', L2;
@@ -305,7 +305,7 @@ S2(()=>{ const s=s3(), E=ending(); s.ending=E.k; saveST();
   else { img='s3-dacha-vsyo-naprasno'; L2=sub(T3.d_odin,m); }
   sc3(img,L2,{trans:T3.d_title}); });
 S2(()=>{ const s=s3(); if(!alive('pasha')||s.ending==='odin'){ next(); return; } sc3('s3-gena-klyuchi',T3.d_klyuchi); });
-S2(()=>{ const s=s3(); const m={dan:NM[alive('danya')?'danya':tostK()]};
+S2(()=>{ const s=s3(); const m={dan:NM[inTeam('danya')?'danya':tostK()]};
   const L2=s.ending==='odin'?T3.d_2240_odin:s.ending==='posl'?sub(T3.d_2240_bez_pashi,m):sub(T3.d_2240,m);
   sc3(s.ending==='odin'?'s3-dacha-vsyo-naprasno':'s3-dacha-2240',L2,{go:next}); });
 
