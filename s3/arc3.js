@@ -457,7 +457,7 @@ const HEROES={'Даня':1,'Паша':1,'Андрей':1,'Серёга':1,'Ми�
 function talkImg(G,n){ if(G.cfg.talk&&G.cfg.talk[n]) return G.cfg.talk[n]; if(TALK[n]) return TALK[n]; const c=G.cfg; if(c.boss&&n===c.bossName&&c.bossImg) return c.bossImg; if(c.boss&&(n===c.bossName||n===(FOES[c.boss]||{}).n)) return A1[c.boss];
   for(const k in FOES) if(FOES[k].n===n&&A1[k]) return A1[k]; return null; }
 function cutIn(G,imgK,lines){
-  if(/^b2_arena/.test(imgK)) return talk(G,imgK,lines);
+  if(/^b2_arena|^a3_arv/.test(imgK)) return talk(G,imgK,lines);
   return new Promise(res=>{ G.pause=1; const c=document.createElement('div'); c.className='acut'; c.style.backgroundImage="url('"+bp(imgK)+"')";
     el().appendChild(c); let i=0;
     const sh=()=>{ const l=lines[i]; c.innerHTML='<i>'+(Array.isArray(l)?'<b>'+l[0]+':</b> '+l[1]:l)+'</i><small>тапни</small>'; };

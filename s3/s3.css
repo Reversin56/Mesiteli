@@ -318,3 +318,9 @@ body.s3.a1m #cutpic::after{content:'';position:absolute;inset:0;pointer-events:n
 @keyframes q3drop{from{opacity:0;transform:translateY(-30px) rotate(calc(var(--r,0deg) - 8deg)) scale(1.1)}to{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
 .t3cap{min-height:70px}
 .t3pic{aspect-ratio:4/3;width:min(100%,calc(58dvh*4/3))}
+/* допрос и титры — разметка 2 серии; небольшие дополнения */
+body.s3 #impbox .q3skip{margin-top:8px;padding:8px 12px;opacity:.75}
+body.s3 #impbox .q3skip b{font-size:12px;letter-spacing:.16em}
+body.s3 #intro2 .ititle small{display:block;margin-top:8px;font:14px/1.2 var(--mono);letter-spacing:.22em;color:rgba(232,225,200,.7);text-shadow:0 0 12px #000;text-transform:lowercase}
+body.s3 #intro2 .ititle.mid{top:50%;bottom:auto;transform:translateY(-50%)}
+body.s3 #intro2 .ititle .zlo{color:#c8321e}
