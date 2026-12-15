@@ -291,6 +291,7 @@ S2(()=>{ const s=s3(), k=s.doorFriend; if(!k||!alive('pasha')){ next(); return; 
 L('s3-dacha');
 function ending(){ const s=s3(); const core=['pasha','andrey','danya','seryoga','misha','senya'];
   const liv=core.filter(k=>!s.dead[k]); const deadF=['andrey','danya','seryoga','misha','senya','artyom'].filter(k=>s.dead[k]); const deadA=ALLYF.filter(k=>s.dead[k]);
+  if(!liv.length) return {k:'nikto',liv,deadF,deadA};
   if(liv.length===1) return {k:'odin',liv,deadF,deadA};
   if(s.dead.pasha) return {k:'posl',liv,deadF,deadA};
   if(deadF.length) return {k:'cena',liv,deadF,deadA};
@@ -315,26 +316,26 @@ function ovGhosts(ks,Lt){ Lt=Lt||[14,52,30,38]; const n=ks.length, nf=n>6?Math.c
   ks.slice(0,nf).forEach((k,i)=>{ h+=img(k,X(Math.min(2*i,n-1)),Lt[0],Lt[1],.6+(n-nf+i)*.45); });
   return {cls:'ghosts',html:h}; }
 const glist=ks=>{ const v=ks.map(k=>NM[k]); return v.length>1?v.slice(0,-1).join(', ')+' и '+v[v.length-1]:(v[0]||''); };
-function ghostLines(ks){ if(!ks.length) return [];
-  const L=sub(T3.g_stoyat,{ghosts:glist(ks),stoyat:ks.length>1?'стоят':'стоит'}).concat(alive('pasha')?T3.g_pasha_vidit:T3.g_nikto);
-  if(ks.includes('andrey')&&alive('pasha')) L.push(T3.g_andrey);
-  return L; }
+function ghostLines(ks){ const P=alive('pasha');
+  const L=(P?sub(T3.g_vhod,{kto:'Паша'}):T3.g_vhod_nikto).concat(sub(T3.g_stoyat,{ghosts:glist(ks),stoyat:ks.length>1?'стоят':'стоит'})).concat(P?T3.g_pasha_vidit:T3.g_nikto);
+  if(ks.includes('andrey')&&P) L.push(T3.g_andrey); L.push(T3.g_uhod); return L; }
 S2(()=>{ const s=s3(), E=ending(); s.ending=E.k; saveST();
   const dead=E.deadF.concat(E.deadA); const m={veschi:vlist(dead),tost:NM[tostK()],kto:NM[E.liv[0]]};
   let img='s3-dacha', L2;
   if(E.k==='vse'){ L2=T3.d_vse; }
   else if(E.k==='pochti'){ img=dachaImg(); L2=sub(T3.d_pochti,m); }
   else if(E.k==='cena'){ img=dachaImg(); L2=sub(T3.d_cena,m); if(s.dead.danya) L2=L2.concat(sub(T3.d_cena_danya,m)); }
+  else if(E.k==='nikto'){ img='s3-t-dacha'; L2=sub(T3.d_nikto,m); }
   else if(E.k==='posl'){ img=dachaImg(); L2=sub(T3.d_posl,m).map(l=>l&&l.img?{img}:l); }
   else { img=E.liv[0]==='pasha'?'s3-dacha-vsyo-naprasno':'s3-t-dacha'; L2=sub(T3.d_odin,m).map(l=>l&&l.img?{img}:l); }
   sc3(img,L2,{trans:T3.d_title}); });
-S2(()=>{ const GK=ghostKeys(); if(!GK.length){ next(); return; }
+S2(()=>{ const GK=ghostKeys(); if(!GK.length||s3().ending==='nikto'){ next(); return; }
   const L2=ghostLines(GK), bg=alive('pasha')?'s3-dacha-prizraki':'s3-dacha-prizraki-vecher';
   sc3(bg,L2,{overlay:ovGhosts(GK,alive('pasha')?[12,54,29,38]:[33,44,43,31]),onLine:i=>{ const ov=document.querySelector('.s3ov.ghosts'); if(ov) ov.classList.toggle('uhod',i===L2.length-1); }}); });
 S2(()=>{ const s=s3(); if(!alive('pasha')||s.ending==='odin'){ next(); return; } sc3('s3-gena-klyuchi',T3.d_klyuchi); });
 S2(()=>{ const s=s3(); const m={dan:NM[inTeam('danya')?'danya':tostK()]};
-  const L2=s.ending==='odin'?T3.d_2240_odin:s.ending==='posl'?sub(T3.d_2240_bez_pashi,m):sub(T3.d_2240,m);
-  const f2240=s.ending==='odin'?(alive('pasha')?'s3-dacha-vsyo-naprasno':'s3-t-dacha'):!alive('pasha')?dachaImg():(alive('danya')&&alive('seryoga')?'s3-dacha-2240':'s3-dacha-2240-pasha');
+  const L2=s.ending==='nikto'?T3.d_2240_nikto:s.ending==='odin'?T3.d_2240_odin:s.ending==='posl'?sub(T3.d_2240_bez_pashi,m):sub(T3.d_2240,m);
+  const f2240=s.ending==='nikto'?'s3-t-dacha':s.ending==='odin'?(alive('pasha')?'s3-dacha-vsyo-naprasno':'s3-t-dacha'):!alive('pasha')?dachaImg():(alive('danya')&&alive('seryoga')?'s3-dacha-2240':'s3-dacha-2240-pasha');
   sc3(f2240,L2.map(l=>l&&l.img?{img:f2240}:l),{go:next}); });
 
 /* ══ Титры ══ */
@@ -384,8 +385,8 @@ function stat3(){
     ['Н.О.',{efir:'Сдал в эфир',otpusk:'Отпустил',pensii:'Раздал пенсии'}[a.no]||'—',{efir:41,otpusk:12,pensii:47}[a.no]||0,'47% раздали пенсии. Бабки до сих пор считают.'],
     ['Ставка Андрея',a.stavka?'Дал поставить':'Не дал',a.stavka?66:34,'66% дали Андрею поставить на Пашу. Впервые в истории он выиграл.'],
     ['Щелчок','Перчатку держал: '+(a.holder==='alone'?'никто':NM[a.holder]||'—'),a.holder==='andrey'?52:a.holder==='danya'?44:4,'52% доверили перчатку Андрею. Логично: ему не впервой всё проебать.']];
-  const endN={vse:'Все живы',pochti:'Почти все',cena:'Цена победы',posl:'Последний щелчок',odin:'Всё напрасно'}[s.ending]||'—';
-  const endP={vse:9,pochti:17,cena:46,posl:23,odin:5}[s.ending]||0;
+  const endN={vse:'Все живы',pochti:'Почти все',cena:'Цена победы',posl:'Последний щелчок',odin:'Всё напрасно',nikto:'Никого'}[s.ending]||'—';
+  const endP={vse:9,pochti:17,cena:46,posl:23,odin:5,nikto:2}[s.ending]||0;
   el.innerHTML='<div class="stw"><h2>Как играли другие</h2>'+rows.map(r=>'<div class="str"><div class="sth"><b>'+r[0]+'</b><span>ты: '+r[1]+'</span></div>'+
     '<div class="stb"><i style="width:0" data-w="'+r[2]+'"></i><em>'+r[2]+'%</em></div><p>'+r[3]+'</p></div>').join('')+
     '<div class="str"><div class="sth"><b>Шкала «Похуй»</b><span>'+(a.tot||0)+' из '+PMAX3+'</span></div><p>'+((a.tot||0)>=PMAX3?'Тебе было похуй ровно настолько, чтобы в конце стало не похуй.':'Похуя не хватило. Оказалось, это важно.')+'</p></div>'+
