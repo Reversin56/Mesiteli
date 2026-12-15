@@ -171,7 +171,7 @@ window.titry3=function(go){
   show('intro2'); const el=$('#intro2'); document.body.classList.add('s3');
   el.innerHTML='<div class="ibg"></div><div class="iframe"><div class="ipic"></div><div class="ipic"></div></div><div class="ititle"></div><button class="iskip">Пропустить</button>';
   const pics=el.querySelectorAll('.ipic'), tt=el.querySelector('.ititle'), bg=el.querySelector('.ibg'); let i=0, flip=0, done=false, t=null;
-  const L=[[A3('s3-t-studiya'),'']].concat(T3.titry.map(x=>[x[0],x[2]?x[2]+(x[3]?'<small>'+x[3]+'</small>':''):''])).concat([[null,'Месители<small>серия 3</small>'],[null,'<span class="zlo">Зло победило</span><small>пока что</small>']]);
+  const L=[[A3('s3-t-studiya'),'']].concat(T3.titry.map(x=>[x[0],(x[2]||x[3])?(x[2]||'')+(x[3]?'<small>'+x[3]+'</small>':''):''])).concat([[null,'Месители<small>серия 3</small>'],[null,'<span class="zlo">Зло победило</span><small>пока что</small>']]);
   L.forEach(([u])=>{ if(u){ const im=new Image(); im.src=u; } });
   function end(){ if(done) return; done=true; clearTimeout(t); go(); }
   el.querySelector('.iskip').onclick=e=>{ e.stopPropagation(); end(); };
