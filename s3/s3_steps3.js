@@ -27,7 +27,7 @@ const MGT={vhod:['vhod','Держать вход'],dveri:['kod','Взломат�
 
 /* ══ 3.1 Возвращение ══ */
 L('s3-akt3');
-S2(()=>{ pills3(true); const s=s3(); const L2=T3.v_vhod.slice(); arrivals().forEach(k=>{ if(T3.v_prishel[k]) L2.push(T3.v_prishel[k]); });
+S2(()=>{ pills3(true); const s=s3(); const L2=T3.v_vhod.slice(); arrivals().forEach(k=>{ if(!T3.v_prishel[k]) return; if(k==='misha') L2.push({img:'s3-misha-lifchik'},T3.v_prishel[k],{img:'s3-stiralki'}); else L2.push(T3.v_prishel[k]); });
   sc3('s3-stiralki',L2,{trans:'Акт 3. Башня ВВ'}); });
 S2(()=>{ const s=s3(), k=s.doorFriend;
   if(!k){ sc3('s3-stiralki',T3.v_nekto); return; }
@@ -101,7 +101,7 @@ function front(f){
 
 /* ══ 3.5 Этажи-уроки ══ */
 L('s3-etazhi');
-S2(()=>sc3('s3-t-vv-bashnya',T3.lift,{trans:'Центр. Лифт',btn:'Ехать',go:()=>mg3({type:'lift',title:'Лифт',floor:37,noGrade:1,cash:100},()=>next())}));
+S2(()=>sc3('s3-lift-stas',T3.lift,{trans:'Центр. Лифт',btn:'Ехать',go:()=>mg3({type:'lift',title:'Лифт',floor:37,noGrade:1,cash:100},()=>next())}));
 S2(()=>sc3('s3-okno-v-dubai',T3.him_vhod,{trans:'Этаж 37. Химия',btn:'Держаться',go:()=>{ s3().heart=1; saveST(); next(); },np:next}));
 S2(()=>{ const team=['pasha','andrey'].concat(inTeam('danya')?['danya']:[]);
   fight3({title:'Химия',arena:'a3_arv-himiya',team,hp:7,survive:40,survMax:8,survRate:1.5,noObs:1,cash:300,
