@@ -333,3 +333,7 @@ body.s3 #intro2 .ititle .zlo{color:#c8321e}
 .s3ov.ghosts.uhod{opacity:0;filter:blur(5px) brightness(1.6)}
 @keyframes ghIn{from{opacity:0}to{opacity:.7}}
 @keyframes ghFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5%)}}
+.s3ov.ghosts.jedi .gh{filter:grayscale(1) brightness(1.45) sepia(1) hue-rotate(175deg) saturate(2.6) drop-shadow(0 0 3px #e8f6ff) drop-shadow(0 0 12px rgba(90,170,255,.95)) drop-shadow(0 0 30px rgba(60,130,255,.6));
+  animation:ghInJ 2.6s ease forwards,ghFloat 6s ease-in-out infinite}
+.s3ov.ghosts.jedi::after{background:radial-gradient(ellipse at 50% 100%,rgba(110,180,255,.45),transparent 70%)}
+@keyframes ghInJ{from{opacity:0}to{opacity:.78}}
