@@ -8,17 +8,22 @@ const toMap=()=>goLabel('s3-karta');
 
 /* ══ «Ранее в Месителях» и заставка ══ */
 L('s3-start');
-S2(()=>{ pills3(false); dopros3(()=>ranee3(()=>titry3(next))); });
+S2(()=>{ pills3(false); a1mood(true); dopros3(next); });
 
 /* ══ Пролог ══ */
 L('s3-prolog');
-S2(()=>chain3([
-  ['s3-fizkab-prosnulsya',T3.p_fizkab,{trans:'Беляево. Сколько-то лет спустя'}],
+S2(()=>{ a1mood(false); chain3([
+  ['s3-son-horosho',T3.son_horosho,{trans:'Сон'}],
+  ['s3-son-koshmar',T3.son_koshmar],
+  ['s3-t-dacha',T3.son_pusto,{btn:'Проснуться'}]
+],()=>{ a1mood(true); chain3([
+  ['s3-t-pyl',T3.p_fizkab,{trans:'Физкабинет. Сколько-то лет спустя'}],
   ['s3-fizkab-prosnulsya',T3.p_phone,{overlay:ovPhone()}],
   ['s3-fizkab-prosnulsya',T3.p_doska],
-  ['s3-okno-belyaevo',T3.p_okno],
-  ['s3-fizkab-prosnulsya',T3.p_tv,{overlay:ovTV('s3-zhit-herovo-studiya')}]
-],next));
+  ['s3-okno-belyaevo',T3.p_okno]
+],next); }); });
+S2(()=>titry3(next));
+S2(()=>sc3('s3-fizkab-prosnulsya',T3.p_tv,{overlay:ovTV('s3-zhit-herovo-studiya')}));
 
 /* ══ Акт 1. Андрей ══ */
 L('s3-akt1');
@@ -35,7 +40,8 @@ S2(()=>mg3({type:'raid',bg:'mg-reid',title:'Рейд по дневникам',ti
 
 /* школьный двор: Бабка-завуч */
 L('s3-dvor');
-S2(()=>sc3('sk-zavuch',[T3.a_reid_win[0]].concat(T3.a_dvor),{trans:'Школьный двор',btn:'Драться'}));
+S2(()=>sc3('s3-t-tablo',[T3.a_reid_win[0]].concat(T3.a_svidetel),{btn:'Уходим'}));
+S2(()=>sc3('sk-zavuch',T3.a_dvor,{trans:'Школьный двор',btn:'Драться'}));
 S2(()=>fight3({title:'Школьный двор',arena:'a3_arv-shkolnyi-dvor',team:['pasha'],boss:'zavuch',bossName:'Бабка-завуч',bossImg:'a3_boss-zavuch',bossHpU:80,hp:7,
   adds:['babka','babkaS'],add:{babka:babka({spd:.09}),babkaS:babka({hp:4,spd:.07,shoot:2.6,tint:T.shock,n:'Бабка с шокером'})},addBul:BUL.tapok,
   waves:[{n:4,t:'ДЕВОЧКИ ЗАВУЧА',say:['Бабка-завуч','Девочки, двоечник без сменки! Оформляем!']},
@@ -58,7 +64,7 @@ S2(()=>sc3('s3-dolzhina-dver',T3.a_dolzhina,{trans:'Подъезд Паши',np:
 /* лавка Гены */
 L('s3-gena');
 S2(()=>{ const sh=IMP3().shoes==='on'?'on':'hujon'; const L2=T3.a_gena.map(l=>l==='@shoes'?T3.a_gena_shoes[sh]:l);
-  sc3('s3-gena-lavka',L2,{trans:'Обувной у метро'}); });
+  sc3('s3-stena-propali',T3.a_stena,{trans:'Остановка у метро',go:()=>sc3('s3-gena-lavka',L2,{trans:'Обувной у метро'})}); });
 
 /* ══ карта района ══ */
 L('s3-karta');

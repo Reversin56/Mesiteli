@@ -31,6 +31,7 @@ const layers=(G,k,n)=>{ const a=field(); for(let i=0;i<n;i++) ARC3.addLayer(G,{i
 
 /* ══ 2.1 Вход: Гигачад и «Слои» ══ */
 L('s3-akt2');
+S2(()=>{ a1mood(false); next(); });
 S2(()=>{ pills3(true); sc3('s3-dzhekpot',T3.k_vhod,{trans:'Акт 2. Электронный дневник'}); });
 S2(()=>sc3('s3-dnevnik-vhod',T3.k_sloi.concat(T3.k_sloi_boy),{btn:'Таскать'}));
 S2(()=>fight3({title:'Слои',arena:'a3_arv-klass-vv',team:['pasha','andrey'],layers:1,noObs:1,hp:7,cash:150,

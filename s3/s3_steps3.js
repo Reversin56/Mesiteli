@@ -174,7 +174,7 @@ S2(()=>sc3('s3-vv-za-partoy',T3.vv_vhod.concat(T3.vv_stavka),{trans:'Крыша.
 /* бой 1: директор с перчаткой */
 const CARDS=[['ВАТНЫЕ НОГИ','ic-st-vatnye-nogi'],['ГРАВИТАЦИЯ','ic-st-gravitaciya'],['ЗАМЕДЛЕНИЕ','ic-st-zamedlenie'],['СНАЙПЕР','ic-st-oglushen']];
 S2(()=>{ const s=s3();
-  fight3({title:'ВВ',arena:'a3_arv-klass-vv',boss:'vv',bossName:'ВВ',bossImg:'a3_boss-vv',bossHpU:115,hp:8,team:['pasha','andrey'],layers:1,noObs:1,cash:700,
+  fight3({title:'ВВ',arena:'a3_arv-klass-vv',boss:'vv',bossName:'ВВ',bossImg:'a3_boss-vv',bossHpU:72,hp:8,team:['pasha','andrey'],layers:1,noObs:1,cash:700,
     adds:['otl'],add:{otl:foe('a1_himiya',{tint:TINT.glitch,n:'Отличник-голограмма',hp:4,shoot:2.4})},addBul:{col:'#ff5a4a'},
     waves:[],bossAdds:1,
     bul:{col:'#ff5a4a',r:9},rainBul:{img:'a1_o-font',r:13},
@@ -234,11 +234,12 @@ S2(()=>{ const a=A3S(); const L2=T3.dno.slice(); if(a.no==='efir') L2.push(...T3
 /* Общий сбор 2.0 */
 S2(()=>{ const s=s3(), a=A3S(); const L2=T3.sbor_vhod.slice();
   const add=(k,key)=>{ if(alive(k)) L2.push(T3.sbor[key||k]); else if(VS[k]) L2.push(sub([T3.sbor_dead],{vesch:VS[k]})[0]); };
-  ['danya','seryoga','misha'].forEach(k=>{ if(s.team.includes(k)||s.dead[k]) add(k); });
-  if(inTeam('misha')) L2.push(T3.sbor.bobr);
-  ['senya','artyom'].forEach(k=>{ if(s.team.includes(k)||s.dead[k]) add(k); });
-  L2.push(T3.sbor.stryomnaya, T3.sbor.gena); if(s.allies.hasbek) L2.push(T3.sbor.hasbek);
-  ALLYF.forEach(k=>{ if(s.allies[k]||s.dead[k]) add(k); });
+  ['danya','seryoga','misha','senya'].forEach(k=>{ if(s.team.includes(k)||s.dead[k]) add(k); });
+  /* остальные выходят молча: момент держат четверо */
+  const tiho=[]; if(inTeam('artyom')) tiho.push(T3.NM.artyom);
+  ALLYF.forEach(k=>{ if(s.allies[k]&&alive(k)) tiho.push(T3.NM[k]); else if(s.dead[k]&&VS[k]) L2.push(sub([T3.sbor_dead],{vesch:VS[k]})[0]); });
+  if(s.allies.hasbek) tiho.push(T3.NM.hasbek); tiho.push(T3.NM.stryomnaya, T3.NM.gena);
+  L2.push(T3.sbor_tiho.replace('@list',tiho.join(', ')));
   if(s.allies.nastya&&alive('nastya')) L2.push(T3.sbor_rift[0]); if(s.allies.zhenya&&alive('zhenya')) L2.push(T3.sbor_rift[1]);
   L2.push(...(s.fishka==='andrey'?T3.sbor_andrey.fishka:T3.sbor_andrey.pusto));
   sc3('s3-obshchiy-sbor-2',L2,{trans:'Общий сбор 2.0',btn:'Добить'}); });

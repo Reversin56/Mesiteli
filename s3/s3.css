@@ -263,3 +263,58 @@ body.s3 #intro2 .ibg{filter:blur(22px) brightness(.3) grayscale(.6)}
 body.s3 #cut .cutbtns.m3b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box}
 body.s3 #cut .cutbtns.m3b .nx{min-width:0;width:100%;margin:0;box-sizing:border-box;letter-spacing:.04em;min-height:46px;font-size:12.5px;line-height:1.15;padding:8px 6px;white-space:normal}
 body.s3 #cut .cutbtns.m3b .s3timer{grid-column:1/-1}
+
+/* ── 2026-12-15: допрос в темноте ── */
+#intro2 .q3bg{filter:blur(18px) brightness(.18);opacity:0;transition:opacity 1.2s}
+#intro2.lit .q3bg{opacity:1}
+.q3{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));z-index:1}
+.q3lamp{width:min(100%,calc(46dvh*16/9));aspect-ratio:16/9;background-size:cover;background-position:center;border-radius:8px;opacity:0;filter:brightness(.2);transition:opacity 1s,filter 1.4s,transform 8s ease-out;box-shadow:0 20px 60px #000}
+#intro2.lit .q3lamp{opacity:1;filter:brightness(1);transform:scale(1.04)}
+#intro2.fot .q3lamp{filter:brightness(.35) blur(1px)}
+#intro2.off .q3lamp,#intro2.off .q3bg{opacity:0;transition:opacity .15s}
+.q3foto{position:absolute;left:50%;top:calc(18px + env(safe-area-inset-top));width:min(82%,calc(40dvh*16/9));padding:8px 8px 26px;background:#ece6d6;box-shadow:0 14px 30px rgba(0,0,0,.8);transform:translate(-50%,0) rotate(var(--r,0deg));opacity:0;pointer-events:none}
+.q3foto i{display:block;aspect-ratio:16/9;background-size:cover;background-position:center;filter:sepia(.25) contrast(1.05)}
+#intro2.fot .q3foto.on{animation:q3drop .45s cubic-bezier(.2,.8,.3,1.2) forwards}
+@keyframes q3drop{from{opacity:0;transform:translate(-50%,-30px) rotate(calc(var(--r,0deg) - 8deg)) scale(1.1)}to{opacity:1;transform:translate(-50%,0) rotate(var(--r,0deg)) scale(1)}}
+#intro2.fot .q3lamp{visibility:hidden}
+.q3tag{font:900 11px/1 var(--mono);letter-spacing:.3em;color:#a09786;min-height:11px}
+.q3txt{max-width:560px;min-height:5.2em;text-align:center;color:#f3f0e6}
+.q3txt.q3n{font:900 20px/1.3 var(--mono);letter-spacing:.2em;color:#8c877c}
+.q3txt.q3v{font:italic 19px/1.42 Georgia,serif}
+.q3txt.q3v.hot{color:#f0c860}
+.q3txt.q3d{font:16px/1.45 'Courier New',monospace;color:#e6dfcc}
+.q3b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;max-width:460px;min-height:48px}
+.q3b .nx{flex:1 1 40%;min-width:0}
+#intro2.fot .q3{justify-content:flex-end}
+/* зерно плёнки */
+.t3grain{position:absolute;inset:-50%;pointer-events:none;z-index:5;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:t3gr .4s steps(4) infinite}
+@keyframes t3gr{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-3%)}75%{transform:translate(-3%,-6%)}100%{transform:translate(0,0)}}
+/* титры: картинка внутри с наездом, плашка новостей */
+.t3pic{position:relative;overflow:hidden;background:none!important;filter:none;box-shadow:0 18px 50px #000}
+.t3pic i{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.55) brightness(.82) contrast(1.08)}
+.t3pic.on i{animation:t3kb 4.6s ease-out forwards}
+@keyframes t3kb{from{transform:scale(1.0)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+.t3pic.on{animation:t3fl 4.3s ease-out forwards}
+@keyframes t3fl{0%{opacity:0}6%{opacity:.9}8%{opacity:.4}11%{opacity:1}92%{opacity:1}100%{opacity:.15}}
+.t3pic.blank{box-shadow:none}
+.t3pic::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.t3news{position:absolute;left:0;right:0;bottom:7%;display:flex;align-items:stretch;opacity:0;transform:translateX(-8%);z-index:2}
+.t3news.on{animation:t3nw .6s .7s forwards}
+@keyframes t3nw{to{opacity:1;transform:none}}
+.t3news b{background:#b02a1a;color:#fff;font:900 11px/1 var(--mono);letter-spacing:.14em;padding:7px 9px;display:flex;align-items:center}
+.t3news span{flex:1;background:rgba(10,12,20,.82);color:#e8e4d8;font:600 12.5px/1.25 system-ui,sans-serif;padding:6px 10px;text-transform:uppercase;letter-spacing:.03em}
+.t3cap b{letter-spacing:.28em;font-weight:700}
+.t3cap span{font-family:'Courier New',monospace;font-style:normal;letter-spacing:.12em;text-transform:lowercase}
+/* акт 1: мир без цвета, тихий дождь */
+body.s3.a1m #cutpic{filter:saturate(.55) brightness(.92) contrast(1.04)}
+body.s3.a1m #cutpic::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.45;background-image:repeating-linear-gradient(100deg,transparent 0 22px,rgba(200,210,230,.2) 22px 23px);background-size:200px 200px;animation:t3r .5s linear infinite}
+/* фото дела — в потоке, по центру */
+.q3foto{position:relative;left:auto;top:auto;width:min(88%,calc(44dvh*16/9));transform:rotate(var(--r,0deg));display:none}
+#intro2.fot .q3foto{display:block}
+#intro2.fot .q3lamp{display:none}
+#intro2.fot .q3{justify-content:center}
+@keyframes q3drop{from{opacity:0;transform:translateY(-30px) rotate(calc(var(--r,0deg) - 8deg)) scale(1.1)}to{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
+.t3cap{min-height:70px}
+.t3pic{aspect-ratio:4/3;width:min(100%,calc(58dvh*4/3))}

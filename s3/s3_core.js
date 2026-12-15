@@ -130,39 +130,53 @@ window.cast3=function(go){
 };
 
 /* ── Допрос от Андрея: сверка итогов 2 серии (с сейвом — проверка на враньё) ── */
+window.a1mood=function(on){ document.body.classList.toggle('a1m',!!on); };
+/* печать текста по буквам; тап — допечатать сразу */
+function typeIn(el,text,cls){ el.className=cls||''; el.textContent=''; let i=0; clearInterval(el._t);
+  el._t=setInterval(()=>{ i+=2; el.textContent=text.slice(0,i); if(i>=text.length) clearInterval(el._t); },22);
+  el.onclick=()=>{ clearInterval(el._t); el.textContent=text; }; }
+/* ── Допрос в темноте: голос без имени, лампа, дело с фото «Ранее» и вопросами ── */
 window.dopros3=function(go){
   const D=T3.dopros, s=S3(), imp=s.imp=s.imp||IMP3(), real=imp.from2?{andrey:imp.andreyAlive,sdan:imp.sdan||null,shoes:imp.shoes}:null;
   show('intro2'); const el=$('#intro2'); document.body.classList.add('s3');
-  el.innerHTML='<div class="ibg"></div><div class="r3 d3"><div class="r3h"></div><div class="r3pic on"></div><div class="d3n">Андрей</div><div class="d3l"></div><div class="d3b"></div></div>';
-  const pic=el.querySelector('.r3pic'), bg=el.querySelector('.ibg'), hd=el.querySelector('.r3h'), ln=el.querySelector('.d3l'), bx=el.querySelector('.d3b');
-  const look=k=>{ const L=k==null?{img:'art/s2-andrey-talony.webp',head:'Тебя уже ждали'}:D[k?'spared':'killed']; pic.style.backgroundImage=bg.style.backgroundImage="url('"+L.img+"')"; hd.textContent=L.head; pic.classList.remove('on'); void pic.offsetWidth; pic.classList.add('on'); };
-  const line=(t,hot)=>{ const d=document.createElement('div'); d.className='d3t'+(hot?' hot':''); d.textContent=t; ln.innerHTML=''; ln.appendChild(d); };
-  const btns=(list)=>{ bx.innerHTML=''; list.forEach(([t,f,alt])=>{ const b=document.createElement('button'); b.className='nx'+(alt?' alt':''); b.textContent=t; b.onclick=()=>{ lockBtns(bx); f(); }; bx.appendChild(b); }); };
-  look(real?real.andrey:null);
-  let qi=0, lies=0;
-  const intro=()=>{ const k=real?(real.andrey?'spared':'killed'):null; line(k?D[k].first:'«Слышь. Прежде чем начнём, сверим показания.»'); btns([['Ну давай',ask]]); };
-  function ask(){ const q=D.q[qi]; if(!q){ line(D.last,true); btns([['Дальше',()=>{ saveST(); go(); }]]); return; }
-    line(q.t); btns(q.a.map(([t,v])=>[t,()=>answer(q,v)])); }
-  function answer(q,v){
-    if(real&&real[q.k]!==v){ lies++; s.stat.lies=(s.stat.lies||0)+1; line(D.liar[(lies-1)%D.liar.length],true); btns([['Ладно, ладно',ask]]); return; }
-    if(q.k==='andrey'){ imp.andreyAlive=v; look(v); } else if(q.k==='sdan') imp.sdan=v; else if(q.k==='shoes'){ imp.shoes=v; ST.shoes=v; }
-    saveST(); line(q.say[String(v)]); qi++; btns([['Дальше',ask]]); }
-  intro();
+  el.innerHTML='<div class="ibg q3bg"></div><div class="q3"><div class="q3lamp"></div><div class="q3foto"><i></i></div><div class="q3tag"></div><div class="q3txt"></div><div class="q3b"></div></div><div class="t3grain"></div>';
+  const q=c=>el.querySelector(c), lamp=q('.q3lamp'), foto=q('.q3foto'), fi=q('.q3foto i'), tag=q('.q3tag'), tx=q('.q3txt'), bx=q('.q3b'), bg=q('.q3bg');
+  const setLamp=k=>{ const u="url('"+D.lamp[k?'spared':'killed']+"')"; lamp.style.backgroundImage=u; bg.style.backgroundImage=u; };
+  setLamp(real?real.andrey:true);
+  [D.lamp.spared,D.lamp.killed].concat(T3.ranee.map(x=>x[0])).forEach(u=>{ if(u&&u[0]!=='@'){ const im=new Image(); im.src=u; } });
+  const btns=list=>{ bx.innerHTML=''; list.forEach(([t,f,alt])=>{ const b=document.createElement('button'); b.className='nx'+(alt?' alt':''); b.textContent=t; b.onclick=()=>{ lockBtns(bx); f(); }; bx.appendChild(b); }); };
+  const photo=(u,t)=>{ fi.style.backgroundImage="url('"+u+"')"; foto.style.setProperty('--r',((Math.random()*6)-3).toFixed(1)+'deg'); foto.classList.remove('on'); void foto.offsetWidth; foto.classList.add('on'); el.classList.add('fot'); tag.textContent=t||''; };
+  let si=0, lies=0, skip=false;
+  /* 1. темнота → щелчок → лампа */
+  typeIn(tx,D.open[0],'q3n'); setTimeout(()=>{ typeIn(tx,D.open[1],'q3n'); el.classList.add('lit'); sfxStamp&&sfxStamp(); setTimeout(()=>{ typeIn(tx,D.first,'q3v'); btns([['Ну давай',step]]); },1100); },1300);
+  function step(){ if(si>=D.seq.length){ fin(); return; } const it=D.seq[si++];
+    if(it&&it.q){ ask(it.q); return; }
+    if(skip){ step(); return; }
+    const r=it==='@andrey'?(imp.andreyAlive?T3.raneeAndrey.spared:T3.raneeAndrey.killed):T3.ranee[it]; if(!r){ step(); return; }
+    photo(r[0],r[1]); typeIn(tx,r[2],'q3d'); btns([['Пропустить',()=>{ skip=true; step(); },1],['Дальше',step]]); }
+  function ask(k){ const Q=D.q[k]; photo(Q.img,'ВОПРОС'); typeIn(tx,Q.t,'q3v'); btns(Q.a.map(([t,v])=>[t,()=>answer(k,Q,v)])); }
+  function answer(k,Q,v){
+    if(real&&real[k]!==v){ lies++; s.stat.lies=(s.stat.lies||0)+1; typeIn(tx,D.liar[(lies-1)%D.liar.length],'q3v hot'); btns([['Ладно, ладно',()=>ask(k)]]); return; }
+    if(k==='andrey'){ imp.andreyAlive=v; setLamp(v); } else if(k==='sdan') imp.sdan=v; else if(k==='shoes'){ imp.shoes=v; ST.shoes=v; }
+    saveST(); typeIn(tx,Q.say[String(v)],'q3v'); btns([['Дальше',step]]); }
+  function fin(){ el.classList.remove('fot'); typeIn(tx,D.last,'q3v hot'); btns([['…',()=>{ el.classList.remove('lit'); el.classList.add('off'); tx.textContent='Щёлк.'; bx.innerHTML=''; saveST(); setTimeout(go,1400); }]]); }
 };
-/* ── Вступительные титры: злодеи победили ── */
+/* ── Вступительные титры «Пока Паша спал»: кадры с наездом, зерно, новостные плашки, имена ── */
 window.titry3=function(go){
   show('intro2'); const el=$('#intro2'); document.body.classList.add('s3');
-  el.innerHTML='<div class="ibg"></div><div class="t3"><div class="t3pic"></div><div class="t3cap"><b></b><span></span></div><div class="t3rain"></div></div><button class="iskip">Пропустить</button>';
-  const pic=el.querySelector('.t3pic'), cap=el.querySelector('.t3cap'), bg=el.querySelector('.ibg'); let i=-1, done=false, t=null;
+  el.innerHTML='<div class="ibg"></div><div class="t3"><div class="t3pic"><i></i><div class="t3news"><b>НОВОСТИ</b><span></span></div></div><div class="t3cap"><b></b><span></span></div><div class="t3rain"></div></div><div class="t3grain"></div><button class="iskip">Пропустить</button>';
+  const pic=el.querySelector('.t3pic'), img=pic.querySelector('i'), nw=el.querySelector('.t3news'), cap=el.querySelector('.t3cap'), bg=el.querySelector('.ibg'); let i=-1, done=false, t=null;
   T3.titry.forEach(x=>{ const im=new Image(); im.src=x[0]; });
   function end(){ if(done) return; done=true; clearTimeout(t); go(); }
   el.querySelector('.iskip').onclick=e=>{ e.stopPropagation(); end(); };
-  const L=[['art3/kadry/s3-okno-belyaevo.webp','МЕСИТЕЛИ','серия 3']].concat(T3.titry).concat([[null,'ЗЛО ПОБЕДИЛО','пока что']]);
-  (function st(){ if(done) return; i++; if(i>=L.length){ end(); return; } const [im,n,r]=L[i];
-    pic.style.backgroundImage=im?"url('"+im+"')":'none'; bg.style.backgroundImage=im?"url('"+im+"')":'none'; pic.classList.remove('on'); void pic.offsetWidth; pic.classList.add('on');
+  const L=T3.titry.concat([[null,null,'МЕСИТЕЛИ','серия 3'],[null,null,'ЗЛО ПОБЕДИЛО','пока что']]);
+  (function st(){ if(done) return; i++; if(i>=L.length){ end(); return; } const [im,news,n,r]=L[i];
+    img.style.backgroundImage=im?"url('"+im+"')":'none'; bg.style.backgroundImage=im?"url('"+im+"')":'none'; pic.classList.toggle('blank',!im);
+    pic.classList.remove('on'); void pic.offsetWidth; pic.classList.add('on');
+    nw.classList.toggle('on',!!news); nw.querySelector('span').textContent=news||'';
     cap.querySelector('b').textContent=n; cap.querySelector('span').textContent=r; cap.classList.remove('on'); void cap.offsetWidth; cap.classList.add('on');
-    cap.classList.toggle('big',i===0); cap.classList.toggle('fin',i===L.length-1);
-    t=setTimeout(st, i===L.length-1?5200:(i===0?4200:3600)); })();
+    cap.classList.toggle('big',i===L.length-2); cap.classList.toggle('fin',i===L.length-1);
+    t=setTimeout(st, i===L.length-1?5200:(im?4300:3200)); })();
 };
 
 /* ── оверлеи: телефон и телевизор ── */
