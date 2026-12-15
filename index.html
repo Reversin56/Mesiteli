@@ -1287,6 +1287,7 @@ body.s2 .ln.rew.none .rewc i::after{content:none}
 
   .go small{display:block;font:11px/1.2 var(--mono);letter-spacing:.12em;text-transform:none;margin-top:4px;opacity:.75}
 </style>
+<link rel="stylesheet" href="s3/s3.css">
 </head>
 <body>
 
@@ -1362,6 +1363,7 @@ body.s2 .ln.rew.none .rewc i::after{content:none}
 <div class="scr" id="arc"></div>
 <div class="scr" id="mg"></div>
 <div class="scr" id="stat2"></div>
+<div class="scr" id="s3map"></div>
 
 <!-- титры -->
 <div class="scr" id="cred"><img class="credpic" id="credpic" alt=""></div>
@@ -1403,7 +1405,7 @@ for(const k in ART){ IMG[k]=new Image(); }
     const keys=Object.keys(ART); let n=0;
     /* по две картинки за раз: на мобильном интернете иначе музыка не успевает загрузиться */
     function one(){ if(n>=keys.length) return; const k=keys[n++], im=IMG[k];
-      if(im.src || (window.__s2play && !/^(s2|son)/.test(k))){ setTimeout(one,0); return; }   /* во 2-й серии картинки 1-й не качаем */
+      if(im.src || window.__s3play || (window.__s2play && !/^(s2|son)/.test(k))){ setTimeout(one,0); return; }   /* во 2-й серии картинки 1-й не качаем */
       let ok=false; const go=()=>{ if(ok) return; ok=true; setTimeout(one,30); };
       im.onload=im.onerror=go; setTimeout(go,8000); im.src=ART[k]; }
     if(!S2ONLY) setTimeout(()=>{ one(); one(); }, 1500);
@@ -7280,7 +7282,7 @@ addEventListener('pageshow',()=>setTimeout(musWake,150)); addEventListener('focu
   function pre(){ if(started) return; started=true; let i=0; (function next(){ if(i>=ORD.length) return; const key=ORD[i++], u=MUSIC[key]; if(!u || /^blob:/.test(u)){ next(); return; }
       const BLOB=key==='s2_mg';   /* трек мини-игр держим в памяти: мини-игра короткая, ждать загрузку некогда */
       try{ fetch(u,{cache:'force-cache'}).then(r=>{ if(!r.ok) throw 0; return BLOB?r.blob():r.arrayBuffer(); }).then(x=>{ if(BLOB&&x&&x.size>10000) MUSIC[key]=URL.createObjectURL(x); setTimeout(next,50); },()=>setTimeout(next,50)); }catch(e){ next(); } })(); }
-  const _g=goStep; goStep=function(i){ try{ if(LABELS['s2-start']!=null && i>=LABELS['s2-start']){ window.__s2play=1; setTimeout(pre,800); } }catch(e){} return _g.apply(this,arguments); };
+  const _g=goStep; goStep=function(i){ try{ if(LABELS['s2-start']!=null && i>=LABELS['s2-start'] && !(LABELS['s3-start']!=null && i>=LABELS['s3-start'])){ window.__s2play=1; setTimeout(pre,800); } }catch(e){} return _g.apply(this,arguments); };
 })();
 /* сцены после титров (морг, агенты, дверь Гоши) — трек главного меню, как в самом начале игры; сон и статистика остаются на «Cloudy Daydream» */
 (function(){ MUSIC.s2_talony='mus/menu.mp3'; MUSMAP[STEPS.length-2]='s2_talony'; })();
@@ -7897,5 +7899,11 @@ function stopMission(){
   show('menu');
 })();
 </script>
+<script src="s3/s3_assets.js"></script>
+<script src="s3/arc3.js"></script>
+<script src="s3/s3_core.js"></script>
+<script src="s3/mg3.js"></script>
+<script src="s3/s3_text1.js"></script>
+<script src="s3/s3_steps.js"></script>
 </body>
 </html>
