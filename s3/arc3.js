@@ -200,7 +200,7 @@ function mkBoss(G){
   const c=G.cfg, d=FOES[c.boss]||{}; const a=field();
   const b={key:c.boss,n:c.bossName||d.n||'Босс',img:c.bossImg||A1[c.boss]||d.img,x:a.x+a.w*.5,y:a.y+a.h*.38,h:U()*BH,max:(c.bossHpU||120)*1.9*1.2*(c.bossHp||1),
     cd:2,ph:1,flash:0,stun:0,tx:a.x+a.w*.5,ty:a.y+a.h*.38,taunt:4,away:0,cnt:0};
-  b.hp=b.max; G.boss=b; flash(G,b.n.toUpperCase(),'#ff8a70'); sfxBig(); hud(G);
+  b.hp=b.max*(c.bossStart||1); G.boss=b; flash(G,b.n.toUpperCase(),'#ff8a70'); sfxBig(); hud(G);
   if(c.onBoss) c.onBoss(G,b);
 }
 function bossAttack(G,b){
@@ -527,6 +527,8 @@ function end(G,won){
   const e=el(); const o=document.createElement('div'); o.className='aend';
   if(won){ (sfxWin)(); o.innerHTML='<b class="w">'+(G.cfg.winTitle||'Победа')+'</b><button class="nx">Дальше</button>';
     e.appendChild(o); o.querySelector('button').onclick=()=>{ A=null; G.cb&&G.cb({won:true,hp:G.me.hp,kills:G.kills}); }; }
+  else if(G.cfg.oneShot){ sfxLose(); o.innerHTML='<b class="l">'+(G.cfg.loseTitle||'Не вышло')+'</b><p>'+(G.cfg.loseLine||'')+'</p><button class="nx">Дальше</button>';
+    e.appendChild(o); o.querySelector('button').onclick=()=>{ A=null; G.cb&&G.cb({won:false,hp:0,kills:G.kills}); }; }
   else { sfxLose(); const L=(G.losses||0)+1;
     o.innerHTML='<b class="l">'+pick(['Слились','Отпиздили','Позорище'])+'</b><p>'+(G.cfg.loseLine||'Ещё раз.')+'</p><button class="nx">Ещё раз</button>'+(L>=2?'<button class="nx alt">Полегче</button>':'');
     e.appendChild(o);

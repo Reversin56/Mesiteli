@@ -194,3 +194,67 @@ body.s3 #intro2 .ibg{filter:blur(22px) brightness(.3) grayscale(.6)}
 .s3hid::after{content:'';position:absolute;width:26px;height:2px;background:#3a3a3a;transform:rotate(-35deg)}
 .s3hid.got{animation:hidgo .6s forwards} @keyframes hidgo{to{opacity:0;transform:translate(-50%,-50%) scale(2)}}
 /* сжатие арены М.А.К.С. */
+/* ── мини-игры акта 3 ── */
+#mg .f3{position:absolute;inset:0;background-size:cover;background-position:center;touch-action:none;user-select:none;overflow:hidden}
+#mg .f3.shake{animation:quzap .25s infinite}
+#mg .f3.hit{animation:f3hit .12s}
+#mg .f3.hurt::after{content:'';position:absolute;inset:0;background:#e0644c55;animation:f3fade .5s forwards;pointer-events:none}
+@keyframes f3hit{50%{transform:scale(1.015)}}
+@keyframes f3fade{to{opacity:0}}
+#mg .fbar{position:absolute;left:8%;right:8%;bottom:calc(12% + 40px);height:16px;background:#0b0e08cc;border:2px solid #0b0e08;border-radius:9px;overflow:hidden}
+#mg .fbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fe060,#f0c860,#e0644c)}
+#mg .fbig{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:900 26px/1.1 var(--disp,system-ui);color:#fff6d8;text-shadow:0 3px 8px #000;pointer-events:none;padding:0 12px}
+#mg .fkd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(78%,300px);background:#0b0e08dd;border:2px solid #5aa8ff;border-radius:14px;padding:12px}
+#mg .fks{display:block;text-align:center;font:900 14px/1.2 system-ui;color:#a0d2ff;margin-bottom:10px}
+#mg .fkp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#mg .fkb{aspect-ratio:1;border-radius:10px;border:2px solid #0b0e08;background:#2b2a24;color:#fff6d8;font:900 22px/1 system-ui;transition:background .1s}
+#mg .fkb.on{background:#5aa8ff;box-shadow:0 0 16px #5aa8ff}
+#mg .fkb.tap{background:#f0c860}
+#mg .ft canvas{position:absolute;inset:0;width:100%;height:100%}
+#mg .fsw{position:absolute;left:58%;top:14%;width:20%;height:16%;border:3px dashed #e0644c55;border-radius:8px}
+#mg .fsw.on{border-color:#9fe060;background:#9fe06033;box-shadow:0 0 18px #9fe060}
+#mg .fsc{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,#0b0e08cc);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;font:900 15px/1 system-ui;color:#f0c860;letter-spacing:.06em}
+#mg .fsc.on{background:linear-gradient(transparent,#5aa8ff66);color:#fff}
+#mg .fsd{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #ff3a3a;box-shadow:0 0 12px #ff3a3a;pointer-events:none}
+#mg .fsd.aim::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#ff3a3a;border-radius:50%}
+#mg .fsd.rel{opacity:.25}
+#mg .fs.hid{filter:brightness(.6)}
+#mg .ffh{position:absolute;right:10px;top:10%;bottom:30%;width:12px;background:#0b0e08aa;border-radius:6px;display:flex;align-items:flex-end}
+#mg .ffh i{display:block;width:100%;background:#9fe060;border-radius:6px}
+#mg .ffb{position:absolute;bottom:14px;width:42%;height:22%;border-radius:16px;border:3px solid #0b0e08;background:#2b2a24dd;color:#f0c860;font:900 18px/1 system-ui}
+#mg .ffb.l{left:4%} #mg .ffb.r{right:4%}
+#mg .ffb:active{background:#f0c860;color:#0b0e08}
+#mg .ffm{position:absolute;top:30%;width:40%;height:24%;display:none;background:url('../art3/minigry/mg-front-fasad.webp') center/cover;border:3px solid #e0644c;border-radius:12px;box-shadow:0 0 20px #e0644c}
+#mg .ffm.on{display:block} #mg .ffm.l{left:4%} #mg .ffm.r{right:4%}
+#mg .ffm::after{content:'ШВАБРА!';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 18px/1 system-ui;color:#fff;background:#e0644c88}
+#mg .fpm{position:absolute;left:10%;right:10%;bottom:20%;height:26px;background:#2b2a24;border:2px solid #0b0e08;border-radius:12px}
+#mg .fpm .z{position:absolute;left:39%;width:22%;top:0;bottom:0;background:#9fe060;border-radius:6px}
+#mg .fpm .c{position:absolute;top:-6px;bottom:-6px;width:6px;margin-left:-3px;background:#fff6d8;border-radius:3px;box-shadow:0 0 8px #000}
+#mg .fpt{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:900 18px/1 system-ui;color:#fff6d8;text-shadow:0 2px 6px #000}
+#mg .fph{position:absolute;left:8px;right:8px;bottom:calc(20% + 40px);display:flex;justify-content:space-between;font:900 13px/1 system-ui;color:#fff6d8;text-shadow:0 2px 4px #000}
+#mg .fph b{color:#e0644c;margin-left:4px}
+#mg .flt{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#0b0e08dd;border:2px solid #f0c860;border-radius:10px;padding:6px 14px;font:900 18px/1 system-ui;color:#f0c860;z-index:2}
+#mg .flp{position:absolute;inset:50px 8px 40px}
+#mg .flk{position:absolute;width:48px;height:48px;border-radius:50%;border:3px solid #0b0e08;background:#2b2a24;color:#fff6d8;font:900 17px/1 system-ui;box-shadow:0 3px 8px #000a}
+#mg .flb{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:900 14px/1 system-ui;color:#e0644c;text-shadow:0 2px 4px #000}
+#mg .fgc{position:absolute;left:0;right:0;text-align:center;bottom:calc(12% + 66px);font:900 13px/1 system-ui;color:#f0c860;text-shadow:0 2px 4px #000}
+#mg .fgr{position:absolute;left:50%;top:46%;width:150px;height:150px;margin:-75px;display:none}
+#mg .fg.st2 .fgr{display:block} #mg .fg.st2 .fbar{display:none}
+#mg .fgr i{position:absolute;inset:0;border:4px solid #b58ad6;border-radius:50%}
+#mg .fgr i::after{content:'';position:absolute;left:50%;bottom:-11px;width:18px;height:18px;margin-left:-9px;background:#f0c860;border-radius:50%;box-shadow:0 0 12px #f0c860}
+#mg .fgr b{position:absolute;left:50%;top:-16px;width:26px;height:26px;margin-left:-13px;border:3px solid #9fe060;border-radius:50%}
+/* расстановка */
+#s3map .rs{position:relative;z-index:2;max-width:560px;height:100%;overflow-y:auto;margin:0 auto;padding:calc(54px + env(safe-area-inset-top)) 12px 30px}
+#s3map .rsf{display:flex;align-items:center;gap:10px;background:rgba(11,14,8,.86);border:2px solid #0b0e08;border-radius:12px;padding:8px;margin-bottom:8px;cursor:pointer}
+#s3map .rsf.sel{border-color:#f0c860;box-shadow:0 0 12px #f0c86088}
+#s3map .rsf i{width:52px;height:52px;border-radius:10px;background:#2b2a24 center/cover;flex:none;border:2px solid #0b0e08}
+#s3map .rsf div{flex:1;min-width:0}
+#s3map .rsf b{display:block;font:900 15px/1.1 var(--disp,system-ui);color:#fff6d8}
+#s3map .rsf span{display:block;font:12px/1.25 system-ui;color:#a09786;margin-top:2px}
+#s3map .rsf em{font:900 12px/1.1 system-ui;font-style:normal;color:#f0c860;text-align:right;max-width:34%}
+#s3map .rsp{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#s3map .rsp button{display:flex;flex-direction:column;align-items:center;width:74px;background:#2b2a24;border:2px solid #0b0e08;border-radius:10px;padding:4px;color:#fff6d8;font:800 11px/1.1 system-ui}
+#s3map .rsp button i{width:54px;height:54px;background:center top/cover;border-radius:8px;margin-bottom:3px}
+#s3map .rsp button.on{border-color:#9fe060;opacity:.55}
+#s3map .rsl{min-height:44px;background:rgba(11,14,8,.86);border-radius:10px;padding:8px 10px;font:14px/1.3 system-ui;color:#fff6d8;margin:8px 0}
+#s3map .rsl b{color:#f0c860}

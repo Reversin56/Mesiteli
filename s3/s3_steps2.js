@@ -112,7 +112,7 @@ S2(()=>fight3({title:'Плац',arena:'a3_arv-armiya',boss:'prapor',bossName:'П
   intro:[['Прапор-бот','Рядовой Фигма! Сорок пять секунд на смерть!'],['Серёга','Прапор! Ты не по уставу! Маршал приказывает: отпиздить!']],
   taunts:['Подпись уже стоит, сынок.','Двадцать лет плюс двадцать лет.','Отжиматься! Сто раз! На кулаках!','Ты мне снился? Нет, это ты мне снился.'],
   ouch:['ПО УСТАВУ!','НАРЯД!','КРУГОМ!'],loseLine:'Тебя забрили. Навсегда. С песней.'},next));
-S2(()=>{ join('seryoga','Серёга'); sc3('s3-pasha-rvet-kontrakt',T3.s_win); });
+S2(()=>{ join('seryoga','Серёга'); sc3('s3-pasha-rvet-kontrakt',T3.s_win,{go:()=>{ s3().heart=1; saveST(); next(); },np:next}); });
 S2(()=>sc3('s3-armiya-seryoga',T3.s_milf_q,{choices:[
   {t:'Открыть',go:()=>sc3('s3-milf-gauptvahta',T3.s_milf,{go:()=>{ ally('milf','Милф Хантер'); worldDone('armiya'); }})},
   {t:'Мимо',alt:1,go:()=>worldDone('armiya')}]}));
@@ -140,7 +140,7 @@ S2(()=>fight3({title:'Плотина',arena:'a3_arv-dvorec-mishi',boss:'bobr',bo
   intro:[['Бобр','КУРВА!'],['Андрей','Брёвна с неба. Смотри на тени.']],
   taunts:['КУРВА!','Курва.','КУРВА?!','…курва.'],
   ouch:['КУРВА!','БРЕВНОМ!','ПЛОТИНА!'],loseLine:'Тебя загрызли. Бобр сказал «курва» и ушёл.'},next));
-S2(()=>{ join('misha','Миша'); sc3('s3-imperiya-misha',T3.m_win); });
+S2(()=>{ join('misha','Миша'); sc3('s3-imperiya-misha',T3.m_win,{go:()=>{ s3().disc=1; saveST(); toast2('Скидка у Гены −20%','Миша замолвил словечко',2000); next(); },np:next}); });
 S2(()=>sc3('s3-imperiya-misha',T3.m_pol_q,{choices:[
   {t:'Помочь',go:()=>sc3('s3-pol-stena',T3.m_pol,{go:()=>{ ally('pol','Пол МС'); worldDone('imperiya'); }})},
   {t:'Мимо',alt:1,go:()=>worldDone('imperiya')}]}));
@@ -165,7 +165,7 @@ S2(()=>fight3({title:'Байкал',arena:'a3_arv-baikal',boss:'lizaman',bossNam
   intro:[['Лизаман','Встаньте. Я лизну — и всё.'],['Андрей','Лужи скользкие. Не стой в них.']],
   taunts:['Встаньте!','Байкал — это я.','Я лизнул вашу рыбалку.','Мой язык из серебра. Ваш — из говна.'],
   ouch:['ЛИЗНУЛ!','ВСТАНЬТЕ!','СОЛО!'],loseLine:'Тебя лизнули. Ты прилип. Навсегда.'},next));
-S2(()=>{ join('senya','Сеня'); join('artyom'); sc3('s3-baikal-senya',T3.b_win,{go:()=>worldDone('baikal')}); });
+S2(()=>{ join('senya','Сеня'); join('artyom'); sc3('s3-baikal-senya',T3.b_win,{go:()=>{ s3().heart=1; saveST(); worldDone('baikal'); },np:()=>worldDone('baikal')}); });
 
 /* ══ 2.7.2 Педсовет ══ */
 L('s3-pedsovet');
@@ -236,9 +236,4 @@ S2(()=>{ const s=s3();
     sc3(fr,[T3.e_dver_last[k]].concat(T3.e_dver_zakryl),{go:()=>goLabel('s3-akt3')}); };
   sc3('s3-maks-vpolzaet',T3.e_dver_fail.concat([T3.e_dver_kto]),{choices:C.slice(0,4).map((k,i)=>({t:NM[k],alt:i%2,go:()=>pickD(k)})),timer:10}); });
 
-/* ══ конец превью: акт 3 ещё собирается ══ */
-L('s3-akt3');
-S2(()=>{ transCard('Акт 3. Башня ВВ. Собирается',()=>{ pills3(false); show('menu'); }); });
-
-s3Ready();
 })();

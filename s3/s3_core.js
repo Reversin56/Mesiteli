@@ -229,7 +229,7 @@ window.fight3=function(cfg, after){
 
 /* ── мини-игра серии 3 ── */
 window.mg3=function(o, after){
-  let fired=0; const done=r=>{ if(fired) return; fired=1; window.__mg3skip=null; const s=S3(); if(r.win){ cash3(o.cash||200,'за мини-игру'); if(!o.noGrade&&s.grade<5) gradeSet(+1); } else { s.stat.mgLost=(s.stat.mgLost||0)+1; if(!o.noGrade) gradeSet(-1); }
+  let fired=0; const done=r=>{ if(fired) return; fired=1; window.__mg3skip=null; const s=S3(); if(r.win){ if(!o.noCash) cash3(o.cash||200,'за мини-игру'); if(!o.noGrade&&s.grade<5) gradeSet(+1); } else { s.stat.mgLost=(s.stat.mgLost||0)+1; if(!o.noGrade) gradeSet(-1); }
     saveST(); (after||next)(r); };
   MG.run(o).then(done); window.__mg3skip=w=>{ MG.stop(); done({win:w!==false}); };
 };
