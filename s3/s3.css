@@ -324,3 +324,10 @@ body.s3 #impbox .q3skip b{font-size:12px;letter-spacing:.16em}
 body.s3 #intro2 .ititle small{display:block;margin-top:8px;font:14px/1.2 var(--mono);letter-spacing:.22em;color:rgba(232,225,200,.7);text-shadow:0 0 12px #000;text-transform:lowercase}
 body.s3 #intro2 .ititle.mid{top:50%;bottom:auto;transform:translateY(-50%)}
 body.s3 #intro2 .ititle .zlo{color:#c8321e}
+/* призраки силы в финале */
+.s3ov.ghosts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.s3ov.ghosts .gh{position:absolute;bottom:50%;height:26%;width:auto;opacity:0;translate:-50% 0;
+  filter:grayscale(.55) brightness(1.35) sepia(.3) hue-rotate(165deg) saturate(1.8) drop-shadow(0 0 6px rgba(150,210,255,.95)) drop-shadow(0 0 16px rgba(120,190,255,.6));
+  animation:ghIn 2.4s ease forwards,ghFloat 5s ease-in-out infinite}
+@keyframes ghIn{from{opacity:0}to{opacity:.66}}
+@keyframes ghFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}

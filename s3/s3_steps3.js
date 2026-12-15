@@ -298,26 +298,45 @@ function ending(){ const s=s3(); const core=['pasha','andrey','danya','seryoga',
   return {k:'vse',liv,deadF,deadA}; }
 const vlist=ks=>{ const v=ks.map(k=>VS[k]).filter(Boolean); return v.length>1?v.slice(0,-1).join(', ')+' и '+v[v.length-1]:(v[0]||''); };
 const tostK=()=>['danya','seryoga','misha','senya','andrey','artyom','pasha'].find(k=>alive(k)&&(k==='andrey'||k==='pasha'||s3().team.includes(k)))||'pasha';
+/* призраки силы: погибшие стоят вдалеке и смотрят на стол */
+// кадр дачи: в нём не должно сидеть мёртвых — берём кадр, где за столом только живые
+function dachaImg(){ const a=alive;
+  if(a('pasha')){ if(['danya','seryoga','misha','senya','andrey'].every(a)) return 's3-dacha-pochti-vse'; return a('andrey')?'s3-dacha-cena-pobedy':'s3-dacha-vsyo-naprasno'; }
+  return ['danya','seryoga','misha','senya'].every(a)?'s3-dacha-posledniy-shchelchok':'s3-t-dacha'; }
+const GHOSTS=['pasha','andrey','danya','seryoga','misha','senya','artyom','mehanik','milf','pol','lm','abend'];
+const ghostKeys=()=>GHOSTS.filter(k=>s3().dead[k]);
+// где в кадре стоят призраки: [left от, left до, низ %, рост %] — фон, подальше от стола
+const GZ={'s3-dacha-pochti-vse':[80,96,62,17],'s3-dacha-cena-pobedy':[24,80,67,18],'s3-dacha-vsyo-naprasno':[59,84,52,16],
+  's3-t-dacha':[18,80,52,19],'s3-dacha-posledniy-shchelchok':[24,68,72,15],'s3-dacha-2240':[59,77,52,17],'s3-dacha-2240-pasha':[30,58,62,18],'s3-dacha':[20,80,60,17]};
+function ovGhosts(ks,img){ const z=GZ[img]||GZ['s3-dacha'], n=ks.length;
+  return {cls:'ghosts',html:ks.map((k,i)=>{ const x=n<2?(z[0]+z[1])/2:z[0]+(z[1]-z[0])*i/(n-1), b=z[2]+(i%2?1.5:0);
+    return '<img class="gh" src="art3/boy/gh_'+k+'.webp" alt="" style="left:'+x.toFixed(1)+'%;bottom:'+b+'%;height:'+z[3]+'%;animation-delay:'+(1.2+i*.25)+'s,'+(i*.7)+'s">'; }).join('')}; }
+const glist=ks=>{ const v=ks.map(k=>NM[k]); return v.length>1?v.slice(0,-1).join(', ')+' и '+v[v.length-1]:(v[0]||''); };
+function ghostLines(ks){ if(!ks.length) return [];
+  const L=sub(T3.g_stoyat,{ghosts:glist(ks),stoyat:ks.length>1?'стоят':'стоит'}).concat(alive('pasha')?T3.g_pasha_vidit:T3.g_nikto);
+  if(ks.includes('andrey')&&alive('pasha')) L.push(T3.g_andrey);
+  return L; }
 S2(()=>{ const s=s3(), E=ending(); s.ending=E.k; saveST();
   const dead=E.deadF.concat(E.deadA); const m={veschi:vlist(dead),tost:NM[tostK()],kto:NM[E.liv[0]]};
   let img='s3-dacha', L2;
   if(E.k==='vse'){ L2=T3.d_vse; }
-  else if(E.k==='pochti'){ img='s3-dacha-pochti-vse'; L2=sub(T3.d_pochti,m); }
-  else if(E.k==='cena'){ img=E.liv.length>=4?'s3-dacha-pochti-vse':'s3-dacha-cena-pobedy'; L2=sub(T3.d_cena,m); if(s.dead.danya) L2=L2.concat(sub(T3.d_cena_danya,m)); }
-  else if(E.k==='posl'){ img='s3-dacha-posledniy-shchelchok'; L2=sub(T3.d_posl,m); }
+  else if(E.k==='pochti'){ img=dachaImg(); L2=sub(T3.d_pochti,m); }
+  else if(E.k==='cena'){ img=dachaImg(); L2=sub(T3.d_cena,m); if(s.dead.danya) L2=L2.concat(sub(T3.d_cena_danya,m)); }
+  else if(E.k==='posl'){ img=dachaImg(); L2=sub(T3.d_posl,m).map(l=>l&&l.img?{img}:l); }
   else { img=E.liv[0]==='pasha'?'s3-dacha-vsyo-naprasno':'s3-t-dacha'; L2=sub(T3.d_odin,m).map(l=>l&&l.img?{img}:l); }
-  sc3(img,L2,{trans:T3.d_title}); });
+  const GK=ghostKeys(); if(GK.length){ const at=Math.min(L2.length,3); L2=L2.slice(0,at).concat(ghostLines(GK)).concat(L2.slice(at)); }
+  sc3(img,L2,{trans:T3.d_title,overlay:GK.length?ovGhosts(GK,img):null}); });
 S2(()=>{ const s=s3(); if(!alive('pasha')||s.ending==='odin'){ next(); return; } sc3('s3-gena-klyuchi',T3.d_klyuchi); });
 S2(()=>{ const s=s3(); const m={dan:NM[inTeam('danya')?'danya':tostK()]};
   const L2=s.ending==='odin'?T3.d_2240_odin:s.ending==='posl'?sub(T3.d_2240_bez_pashi,m):sub(T3.d_2240,m);
-  const f2240=s.ending==='odin'?(alive('pasha')?'s3-dacha-vsyo-naprasno':'s3-t-dacha'):s.ending==='posl'?'s3-dacha-posledniy-shchelchok':(alive('danya')&&alive('andrey')?'s3-dacha-2240':'s3-dacha-2240-pasha');
-  sc3(f2240,L2.map(l=>l&&l.img?{img:f2240}:l),{go:next}); });
+  const f2240=s.ending==='odin'?(alive('pasha')?'s3-dacha-vsyo-naprasno':'s3-t-dacha'):!alive('pasha')?dachaImg():(alive('danya')&&alive('seryoga')?'s3-dacha-2240':'s3-dacha-2240-pasha');
+  const GK=ghostKeys(); sc3(f2240,L2.map(l=>l&&l.img?{img:f2240}:l),{go:next,overlay:GK.length?ovGhosts(GK,f2240):null}); });
 
 /* ══ Титры ══ */
 S2(()=>titryFin3(next));
 function titryFin3(go){
   const s=s3(), a=A3S(); show('cred2'); let el=document.getElementById('cred2'); if(!el){ el=document.createElement('div'); el.id='cred2'; el.className='scr'; document.body.appendChild(el); show('cred2'); }
-  const role=(k,r)=>{ const d=s.dead[k]; return d?(k===s.doorFriend?r+' · ещё догоняет':r+(['lm','nastya','zhenya'].includes(k)?' · погибла в бою за Беляево':' · погиб в бою за Беляево')):r; };
+  const role=(k,r)=>{ const d=s.dead[k]; return d?(k===s.doorFriend?r+' · держал разлом. Не догнал':r+(['lm','nastya','zhenya'].includes(k)?' · погибла в бою за Беляево':' · погиб в бою за Беляево')):r; };
   const C=[['a3_pasha','Паша Фигма',role('pasha','Похуистмен. Которому оказалось не похуй')],['a3_andrey','Андрей',role('andrey','Ставил на всё. Один раз — на друга')],
     ['a3_danya','Даня Кукоцкий',role('danya','Капитан Заебался')]];
   [['seryoga','Серёга Штык-Ножов','Прапор Хуяпор'],['misha','Миша Овердрафтов','Хан Залупей'],['senya','Сеня Дериватов','Ёбакс'],['artyom','Артём','Брат. Это не ирония']].forEach(([k,n,r])=>{ if(s.team.includes(k)||s.dead[k]) C.push(['a3_'+k,n,role(k,r)]); });
