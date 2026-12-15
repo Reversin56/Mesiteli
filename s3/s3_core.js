@@ -66,7 +66,7 @@ window.sc3=function(img, lines, o){
   const T=o.trans; if(T && !o._t){ transCard(T,()=>sc3(img,lines,Object.assign({},o,{_t:1}))); return; }
   let i=0, curImg=img, beatT=null; document.querySelectorAll('.bintro,.s3ov').forEach(e=>e.remove());
   cut(img,'',[]); document.body.classList.add('s3');
-  const txt=$('#cuttxt'), box=$('#cutbtns'), pic=$('#cutpic');
+  const txt=$('#cuttxt'), box=$('#cutbtns'), pic=$('#cutpic'); box.classList.toggle('m3b',!!o.grid);
   if(o.overlay) { const ov=document.createElement('div'); ov.className='s3ov '+o.overlay.cls; ov.innerHTML=o.overlay.html; pic.appendChild(ov); }
   function mk(t,go,cls){ const b=document.createElement('button'); b.className='nx'+(cls?' '+cls:''); b.textContent=t; b.onclick=go; box.appendChild(b); }
   function render(){
@@ -172,15 +172,11 @@ window.ovPhone=function(){ return {cls:'phone', html:'<div class="ph"><div class
   '<p><b style="color:#7ac8ff">Сеня:</b> Фиксирую при</p><p><b style="color:#e0644c">Даня:</b> Ты где, долбоёб</p></div></div>'}; };
 window.ovTV=function(k){ return {cls:'tv', html:'<div class="tvb"><div class="tvs" style="background-image:url(\''+A3(k)+'\')"></div><i class="tvl">LIVE</i></div>'}; };
 
-/* ── карта: карточки мест ── */
+/* ── карта: как во 2 серии — кадр-карта, строка и кнопки мест ── */
 window.map3=function(o){
-  show('s3map'); const el=$('#s3map'); document.body.classList.add('s3'); pills3(true);
-  el.innerHTML='<div class="m3bg" style="background-image:url(\''+A3(o.bg||'s3-okno-belyaevo')+'\')"></div><div class="m3"><h2>'+o.title+'</h2>'+(o.sub?'<p class="m3s">'+o.sub+'</p>':'')+'<div class="m3g"></div></div>';
-  const g=el.querySelector('.m3g');
-  o.items.forEach(it=>{ const b=document.createElement('button'); b.className='m3c'+(it.done?' done':'')+(it.shop?' shop':'')+(it.big?' big':'');
-    b.innerHTML='<i style="background-image:url(\''+A3(it.img)+'\')"></i><b>'+it.t+'</b><span>'+(it.done?(it.doneT||'Готово'):it.s)+'</span>'+(it.done?'<em>✓</em>':'');
-    if(!it.done||it.shop) b.onclick=()=>{ lockBtns(g); it.go(); };
-    g.appendChild(b); });
+  pills3(true); const items=o.items.filter(it=>!it.done||it.shop);
+  const line=o.title+(o.sub?(/[.!?…]$/.test(o.title)?' ':'. ')+o.sub:'');
+  sc3(o.map||o.bg||'s3-okno-belyaevo',[line],{grid:1,overlay:o.overlay,choices:items.map(it=>({t:it.t,alt:!!it.shop,go:it.go}))});
 };
 
 /* ── лавка Гены: апгрейды за деньги ── */
@@ -192,19 +188,13 @@ const SHOP=[
 ];
 window.SHOP3=SHOP;
 window.shop3=function(go){
-  const s=S3(); show('s3map'); const el=$('#s3map'); pills3(true);
-  const disc=s.disc?0.8:1;
-  const draw=(line)=>{
-    el.innerHTML='<div class="m3bg" style="background-image:url(\''+A3('s3-gena-lavka')+'\')"></div><div class="m3 shop"><h2>Обувной Гены Пукина</h2>'+
-      '<p class="m3s">'+(line||'Апгрейды. Возврат не принимаю. Жалобы тоже.')+'</p><div class="m3cash">'+s.money+' ₽'+(s.disc?' <small>скидка соседа −20%</small>':'')+'</div><div class="m3g"></div><button class="nx m3back">Выйти</button></div>';
-    const g=el.querySelector('.m3g');
-    SHOP.forEach(it=>{ const own=!!s.up[it.k], pr=Math.round(it.p*disc); const b=document.createElement('button'); b.className='m3c it'+(own?' done':'')+(!own&&s.money<pr?' poor':'');
-      b.innerHTML='<i style="background-image:url(\''+A3(it.img)+'\')"></i><b>'+it.t+'</b><span>'+it.d+'</span><em>'+(own?'✓':pr+' ₽')+'</em>';
-      if(!own) b.onclick=()=>{ if(s.money<pr){ draw(pick3(['Денег нет. Иди подерись с кем-нибудь.','В долг не даю. Даже соседу. Особенно соседу.','Сначала деньги, потом мечты.'])); return; }
-        s.money-=pr; s.up[it.k]=1; saveST(); sfxPick(); draw(pick3(['Носи с удовольствием. Ну, или как получится.','Покупка века. Для этого района.','Гарантия до первой бабки.'])); };
-      g.appendChild(b); });
-    el.querySelector('.m3back').onclick=()=>go();
-  };
+  const s=S3(); const disc=s.disc?0.8:1;
+  const draw=(line)=>{ const ch=[]; SHOP.forEach(it=>{ if(s.up[it.k]) return; const pr=Math.round(it.p*disc);
+      ch.push({t:it.t+' · '+pr+'\u00a0₽',go:()=>{ if(s.money<pr){ draw(pick3(['Денег нет. Иди подерись с кем-нибудь.','В долг не даю. Даже соседу. Особенно соседу.','Сначала деньги, потом мечты.'])); return; }
+        s.money-=pr; s.up[it.k]=1; saveST(); sfxPick(); toast2(it.t,it.d,2200); draw(pick3(['Носи с удовольствием. Ну, или как получится.','Покупка века. Для этого района.','Гарантия до первой бабки.'])); }}); });
+    ch.push({t:'Выйти',alt:1,go:()=>go()});
+    const own=SHOP.filter(it=>s.up[it.k]).map(it=>it.t);
+    sc3('s3-gena-lavka',[['Гена Пукин',(line||'Апгрейды. Возврат не принимаю. Жалобы тоже.')+' У тебя '+s.money+' ₽'+(s.disc?', скидка соседа минус двадцать':'')+'.'+(own.length?' Уже взял: '+own.join(', ')+'.':'')]],{grid:1,choices:ch}); };
   draw();
 };
 window.pick3=a=>a[Math.floor(Math.random()*a.length)];

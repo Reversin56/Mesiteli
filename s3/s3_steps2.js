@@ -61,8 +61,7 @@ S2(()=>{ const s=s3(); s.a2=s.a2||{w:{},order:[]}; const w=s.a2.w, n=Object.keys
   if(s.lebDoor&&!s.lebDone&&!s.lebGone) items.unshift({img:'s3-lebedko-loft',t:'Белая дверь',s:'«Студия. Без записи не входить»',big:1,go:()=>goLabel('s3-lebedko')});
   if(n>=4&&s.a2.ped) items.unshift({img:'s3-eksport-90',t:'Экспорт',s:'Все в студию. Выделить и выгрузить.',big:1,go:()=>{ leave(); goLabel('s3-eksport'); }});
   items.push({img:'s3-zhit-herovo-studiya',t:'Телемагазин Гены',s:'Апгрейды за кэш',shop:1,go:()=>shop3(toHub)});
-  map3({bg:'s3-studiya-organy',title:n>=4?'Все четверо с нами':T3.k_karta,sub:n>=4?'Осталось выгрузиться. Не сдохнув.':T3.k_karta_sub,items});
-  if(!s.hidden.hab){ const el=$('#s3map'); const h=document.createElement('b'); h.className='s3hid'; h.dataset.hid='hab'; h.style.cssText='position:fixed;right:14px;bottom:18px;transform:none;pointer-events:auto'; el.appendChild(h); }
+  map3({bg:'s3-karta-organy',overlay:hid('hab',92,86),title:n>=4?'Все четверо с нами':T3.k_karta,sub:n>=4?'Осталось выгрузиться. Не сдохнув.':T3.k_karta_sub,items});
 });
 /* пятый слой в мире: дверь Лебедько видна на муляже, пока не уйдёшь в другое место */
 const hidCheck=()=>{};
