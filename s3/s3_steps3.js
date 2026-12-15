@@ -52,7 +52,7 @@ S2(()=>{ const s=s3(); const L2=T3.n_vhod.slice(); ['seryoga','misha','senya','a
 
 /* ══ 3.3 Расстановка ══ */
 L('s3-rasst');
-S2(()=>sc3('s3-t-vv-bashnya',T3.r_vhod,{btn:'Расставить',go:next}));
+S2(()=>sc3('s3-t-vv-bashnya',T3.ras_vhod,{btn:'Расставить',go:next}));
 S2(()=>rasst(next));
 function rasst(go){
   const a=A3S(); a.fr=a.fr||{}; const P=pool(); let sel='vhod', say='';
@@ -78,7 +78,7 @@ function rasst(go){
 
 /* ══ 3.4 Битва у подножия ══ */
 L('s3-front');
-S2(()=>sc3('s3-bitva-u-bashni',T3.b_vhod,{trans:'Битва у подножия',btn:'В бой'}));
+S2(()=>sc3('s3-bitva-u-bashni',T3.bit_vhod,{trans:'Битва у подножия',btn:'В бой'}));
 FRK.forEach(f=>S2(()=>front(f)));
 function front(f){
   const s=s3(), a=A3S(), k=a.fr[f]; const img='mg-front-'+f;
@@ -280,9 +280,11 @@ function snap(k){ const s=s3(), a=A3S(); a.holder=k||'alone'; saveST();
 
 /* ══ 3.11 После щелчка ══ */
 S2(()=>{ const s=s3(); const L2=T3.posle.filter((l,i)=>!(i>=2&&i<=4)||inTeam('misha'));
-  sc3('s3-galstuk-rassvet',L2.concat(T3.posle_vv).concat(T3.posle_stiralki),{trans:'Рассвет'}); });
+  const both=alive('pasha')&&alive('andrey'), gr=both?'s3-galstuk-rassvet':'s3-galstuk-pusto';
+  const PV=T3.posle_vv.map(l=>l&&l.img==='s3-galstuk-rassvet'?{img:gr}:l).filter(l=>alive('pasha')||!(l&&l.img==='s3-vv-umiraet'));
+  sc3(gr,L2.concat(PV).concat(T3.posle_stiralki),{trans:'Рассвет'}); });
 S2(()=>{ const s=s3(), k=s.doorFriend; if(!k||!alive('pasha')){ next(); return; }
-  const fr={seryoga:'s3-razlom-seryoga',misha:'s3-razlom-misha',senya:'s3-razlom-senya'}[k]||'s3-vv-kosmos';
+  const fr={seryoga:'s3-razlom-seryoga',misha:'s3-razlom-misha',senya:'s3-razlom-senya'}[k]||'s3-razlom-drug';
   sc3(fr,sub(T3.posle_dver,{kto:NM[k]})); });
 
 /* ══ Эпилог: дача ══ */
@@ -301,14 +303,15 @@ S2(()=>{ const s=s3(), E=ending(); s.ending=E.k; saveST();
   let img='s3-dacha', L2;
   if(E.k==='vse'){ L2=T3.d_vse; }
   else if(E.k==='pochti'){ img='s3-dacha-pochti-vse'; L2=sub(T3.d_pochti,m); }
-  else if(E.k==='cena'){ img='s3-dacha-cena-pobedy'; L2=sub(T3.d_cena,m); if(s.dead.danya) L2=L2.concat(sub(T3.d_cena_danya,m)); }
+  else if(E.k==='cena'){ img=E.liv.length>=4?'s3-dacha-pochti-vse':'s3-dacha-cena-pobedy'; L2=sub(T3.d_cena,m); if(s.dead.danya) L2=L2.concat(sub(T3.d_cena_danya,m)); }
   else if(E.k==='posl'){ img='s3-dacha-posledniy-shchelchok'; L2=sub(T3.d_posl,m); }
-  else { img='s3-dacha-vsyo-naprasno'; L2=sub(T3.d_odin,m); }
+  else { img=E.liv[0]==='pasha'?'s3-dacha-vsyo-naprasno':'s3-t-dacha'; L2=sub(T3.d_odin,m).map(l=>l&&l.img?{img}:l); }
   sc3(img,L2,{trans:T3.d_title}); });
 S2(()=>{ const s=s3(); if(!alive('pasha')||s.ending==='odin'){ next(); return; } sc3('s3-gena-klyuchi',T3.d_klyuchi); });
 S2(()=>{ const s=s3(); const m={dan:NM[inTeam('danya')?'danya':tostK()]};
   const L2=s.ending==='odin'?T3.d_2240_odin:s.ending==='posl'?sub(T3.d_2240_bez_pashi,m):sub(T3.d_2240,m);
-  sc3(s.ending==='odin'?'s3-dacha-vsyo-naprasno':'s3-dacha-2240',L2,{go:next}); });
+  const f2240=s.ending==='odin'?(alive('pasha')?'s3-dacha-vsyo-naprasno':'s3-t-dacha'):s.ending==='posl'?'s3-dacha-posledniy-shchelchok':(alive('danya')&&alive('andrey')?'s3-dacha-2240':'s3-dacha-2240-pasha');
+  sc3(f2240,L2.map(l=>l&&l.img?{img:f2240}:l),{go:next}); });
 
 /* ══ Титры ══ */
 S2(()=>titryFin3(next));

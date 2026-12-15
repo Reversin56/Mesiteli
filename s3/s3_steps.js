@@ -29,7 +29,7 @@ S2(()=>sc3('s3-fizkab-prosnulsya',T3.p_tv,{overlay:ovTV('s3-zhit-herovo-studiya'
 L('s3-akt1');
 S2(()=>{ const alive=IMP3().andreyAlive;
   chain3([
-    alive?['s3-fizkab-prosnulsya',T3.a_spared]:['s3-andrey-v-prostyne',T3.a_killed],
+    alive?['s3-andrey-binty',T3.a_spared]:['s3-andrey-v-prostyne',T3.a_killed],
     ['s3-sdelka',T3.a_sdelka]
   ],next); });
 
@@ -55,7 +55,7 @@ S2(()=>fight3({title:'Школьный двор',arena:'a3_arv-shkolnyi-dvor',te
   taunts:['Фигма, где сменка?','Двойка — это только начало!','Андрей, ты вообще не наш. Тебе кол.','Шокер заряжен, дневник открыт.'],
   ouch:['ШОКЕРОМ!','ДВА!','К ДИРЕКТОРУ!'],
   loseLine:'Завуч поставила тебе двойку. Шокером. В жопу.'},next));
-S2(()=>sc3('sk-zavuch',T3.a_dvor_win));
+S2(()=>sc3('s3-zavuch-v-luzhe',T3.a_dvor_win));
 
 /* квартира: Лариса Должина */
 L('s3-dolzhina');
@@ -73,12 +73,12 @@ S2(()=>{ const s=s3(), p=s.parts;
   if(s.grade<=2&&!s.raidDone){ s.raidDone=1; saveST(); goLabel('s3-reid2'); return; }
   const all=p.kod&&p.braslet&&p.vertolet;
   const items=[
-    {img:'s3-zhit-herovo-studiya',t:'Больница-казино',s:'Код от главного слота',done:p.kod,doneT:'Код 2240',go:()=>goLabel('s3-h')},
+    {img:'s3-bolnica-holl',t:'Больница-казино',s:'Код от главного слота',done:p.kod,doneT:'Код 2240',go:()=>goLabel('s3-h')},
     {img:'sk-stas',t:'ДК «Пенсия»',s:'VIP-браслет у Стаса Михалыча',done:p.braslet,doneT:'Браслет снят',go:()=>goLabel('s3-dk')},
     {img:'sk-drobigan',t:'Рынок бабок',s:'Транспорт до крыши казино',done:p.vertolet,doneT:'Вертолёт наш',go:()=>goLabel('s3-rynok')},
     {img:'s3-gena-lavka',t:'Обувной Гены',s:'Апгрейды за кэш',shop:1,go:()=>shop3(()=>goLabel('s3-karta'))}
   ];
-  if(all) items.unshift({img:'s3-noch-pered-shturmom',t:'Ночь перед казино',s:'Всё собрано. Идём на джекпот.',big:1,go:()=>goLabel('s3-noch')});
+  if(all) items.unshift({img:'s3-gena-lavka',t:'Ночь перед казино',s:'Всё собрано. Идём на джекпот.',big:1,go:()=>goLabel('s3-noch')});
   map3({bg:'s3-karta-belyaevo',title:all?'Всё собрано':T3.a_karta,sub:all?'Код, браслет, вертолёт. Осталось не сдохнуть.':'Код, браслет и транспорт. Порядок любой.',items});
 });
 
@@ -91,18 +91,18 @@ S2(()=>fight3({title:'Пересдача',arena:'a3_arv-shkolnyi-dvor',adds:['ba
 
 /* ══ больница-казино ══ */
 L('s3-h');
-S2(()=>sc3('s3-zhit-herovo-studiya',T3.h_vhod,{trans:'Больница Н.О. Она же казино',btn:'Решать капчу'}));
-S2(()=>mg3({type:'kapcha',bg:'s3-zhit-herovo-studiya',bgv:'mg-ochered',title:'Капча',tip:'Выбери все клетки с бабками.'},()=>next()));
-S2(()=>sc3('s3-zhit-herovo-studiya',T3.h_efir,{btn:'Закрыть камеру',go:()=>{ const s=s3(); s.heart=1; saveST(); sc3('s3-zhit-herovo-studiya',T3.h_efir_ok); },
-  np:()=>sc3('s3-zhit-herovo-studiya',T3.h_efir_np)}));
-S2(()=>sc3('s3-zhit-herovo-studiya',T3.h_okno,{btn:'В очередь'}));
+S2(()=>sc3('s3-bolnica-holl',T3.h_vhod,{trans:'Больница Н.О. Она же казино',btn:'Решать капчу'}));
+S2(()=>mg3({type:'kapcha',bg:'s3-bolnica-holl',bgv:'mg-ochered',title:'Капча',tip:'Выбери все клетки с бабками.'},()=>next()));
+S2(()=>sc3('s3-bolnica-holl',T3.h_efir,{btn:'Закрыть камеру',go:()=>{ const s=s3(); s.heart=1; saveST(); sc3('s3-bolnica-holl',T3.h_efir_ok); },
+  np:()=>sc3('s3-bolnica-holl',T3.h_efir_np)}));
+S2(()=>sc3('s3-bolnica-holl',T3.h_okno,{btn:'В очередь'}));
 S2(()=>mg3({type:'queue',bg:'mg-ochered',title:'Очередь 2.0',tip:'Свайп или тап — отпихни бабку. Синие бьют шокером.'},()=>next()));
 S2(()=>fight3({title:'Процедурная',arena:'mg-ochered',adds:['nurse','nurseS','ludo'],
   add:{nurse:babka({tint:T.nurse,n:'Медбабка',spd:.1}),nurseS:babka({hp:4,tint:T.shock,shoot:2.2,n:'Медбабка с шокером'}),ludo:{hp:2,spd:.14,kind:'zig',h:.16,n:'Лудоман из палаты'}},addBul:BUL.chelyust,
   waves:[{n:4,t:'ПЕРСОНАЛ',say:['Бабка','Процедуры! Клизма или шокер, выбирай!']},{n:6,t:'ПАЛАТА ЛУДОМАНОВ',say:['Андрей','О, мои люди. Мужики, вы за кого?']},{n:8,t:'ВЕСЬ ПЕРСОНАЛ',say:['Доктор Стрёмная','Драка в процедурной — это норма!']}],
   intro:[['Бабка','Персонал — это мы. Знакомьтесь.']],
   ouch:['КЛИЗМОЙ!','ПРОЦЕДУРА!','УКОЛ!'],loseLine:'Тебя вылечили. Насмерть. Это норма.'},next));
-S2(()=>sc3('s3-zhit-herovo-studiya',T3.h_kod,{go:()=>{ const s=s3(); s.parts.kod=1; saveST(); toMap(); }}));
+S2(()=>sc3('s3-bolnica-holl',T3.h_kod,{go:()=>{ const s=s3(); s.parts.kod=1; saveST(); toMap(); }}));
 
 /* ══ ДК: Стас Михалыч ══ */
 L('s3-dk');
@@ -150,14 +150,14 @@ S2(()=>sc3('sk-drobigan',T3.r_sbezhal,{choices:[
   {t:'Валить',alt:1,go:()=>{ const s=s3(); s.allies.hasbek=0; saveST(); memo('Багажник это запомнит.'); sc3('sk-drobigan',T3.r_valim,{go:next}); }}]}));
 S2(()=>sc3('sk-drobigan',T3.r_vertolet,{btn:'Взлетаем'}));
 S2(()=>mg3({type:'heli',bg:'mg-vertolet-fon',title:'Угон вертолёта',tip:'Веди пальцем. Дроны, провода и реклама микрозаймов.'},()=>next()));
-S2(()=>sc3('s3-noch-pered-shturmom',T3.r_vertolet_win,{go:()=>{ s3().parts.vertolet=1; saveST(); toMap(); }}));
+S2(()=>sc3('s3-gena-lavka',T3.r_vertolet_win,{go:()=>{ s3().parts.vertolet=1; saveST(); toMap(); }}));
 
 /* ══ Ночь перед казино ══ */
 L('s3-noch');
 S2(()=>{ const hb=s3().allies.hasbek; const L2=T3.n_noch.flatMap(l=>l==='@hasbek'?(hb?T3.n_noch_hasbek:[]):[l]);
-  sc3('s3-noch-pered-shturmom',L2,{trans:'Ночь перед казино',choices:[
-    {t:'Отдать фишку',go:()=>{ s3().fishka='andrey'; saveST(); memo('Андрей это запомнит.'); sc3('s3-noch-pered-shturmom',T3.n_otdal,{go:next}); }},
-    {t:'Оставить себе',alt:1,go:()=>{ s3().fishka='pasha'; saveST(); memo('Андрей это запомнит.'); sc3('s3-noch-pered-shturmom',T3.n_ostavil,{go:next}); }}]}); });
+  sc3('s3-gena-lavka',L2,{trans:'Ночь перед казино',choices:[
+    {t:'Отдать фишку',go:()=>{ s3().fishka='andrey'; saveST(); memo('Андрей это запомнит.'); sc3('s3-gena-lavka',T3.n_otdal,{go:next}); }},
+    {t:'Оставить себе',alt:1,go:()=>{ s3().fishka='pasha'; saveST(); memo('Андрей это запомнит.'); sc3('s3-gena-lavka',T3.n_ostavil,{go:next}); }}]}); });
 
 /* ══ Джекпот ══ */
 L('s3-dzhekpot');
