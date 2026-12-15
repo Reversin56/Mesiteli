@@ -145,3 +145,52 @@ body.s3 #intro2 .ibg{display:block}
 .t3rain{position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:repeating-linear-gradient(100deg,transparent 0 22px,rgba(200,210,230,.25) 22px 23px);background-size:200px 200px;animation:t3r .5s linear infinite}
 @keyframes t3r{from{background-position:0 0}to{background-position:-40px 200px}}
 body.s3 #intro2 .ibg{filter:blur(22px) brightness(.3) grayscale(.6)}
+/* ── мини-игры акта 2 ── */
+#mg .gl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
+#mg .glp{position:relative;width:min(100%,620px);line-height:0;border:2px solid #0b0e08;border-radius:8px;overflow:hidden}
+#mg .glp img{width:100%;display:block;pointer-events:none}
+#mg .glp span{position:absolute;left:6px;top:6px;font:900 11px/1 system-ui;background:#0b0e08cc;color:#fff6d8;padding:4px 6px;border-radius:6px;line-height:1}
+#mg .glp.b{cursor:crosshair;touch-action:none}
+#mg .glm{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #e0644c;border-radius:50%;pointer-events:none}
+#mg .glm.ok{border-color:#9fe060;width:44px;height:44px;margin:-22px 0 0 -22px;box-shadow:0 0 12px #9fe060}
+#mg .gll{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;width:min(100%,620px)}
+#mg .gll i{font:800 11px/1 system-ui;font-style:normal;background:#0b0e08aa;color:#c8c0a8;padding:5px 7px;border-radius:6px}
+#mg .gll i.on{background:#3c8f4a;color:#fff}
+#mg .pd{position:absolute;inset:0;background-size:cover;background-position:center}
+#mg .pdm{position:absolute;left:50%;top:7%;transform:translateX(-50%);width:12px;height:32%;background:#2a1a0a;border-radius:6px;border:2px solid #0b0e08;display:flex;align-items:flex-end;overflow:hidden}
+#mg .pdm i{display:block;width:100%;background:linear-gradient(#ffe066,#ff7a2a);box-shadow:0 0 14px #ff9a3a}
+#mg .pdg{position:absolute;left:4%;right:4%;top:42%;bottom:4%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#mg .pds{position:relative;background:#0b0e0899;border:2px solid #f0c86066;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:2px;touch-action:none}
+#mg .pds img{height:70%;max-height:110px;pointer-events:none;filter:grayscale(.5)}
+#mg .pds span{font-size:16px;min-height:20px}
+#mg .pds em{position:absolute;top:4px;right:6px;font:900 13px/1 system-ui;color:#a0d2ff;display:none}
+#mg .pds.zz em{display:block} #mg .pds.zz img{filter:grayscale(1) brightness(.6)}
+#mg .pds.ok{border-color:#9fe060;background:#3c8f4a88} #mg .pds.ok img{filter:none}
+#mg .pds.nudge{transform:rotate(-6deg)}
+#mg .klcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#mg .lk{position:absolute;inset:0;background-size:cover;background-position:center;touch-action:none}
+#mg .lkf{position:absolute;left:42%;top:41%;width:18px;height:30px;margin-left:-9px;border-radius:9px 9px 4px 4px;background:linear-gradient(#e0644c 50%,#fff 50%);border:2px solid #0b0e08;animation:lkbob 1.6s ease-in-out infinite}
+#mg .lkf.bite{animation:lkbite .18s linear infinite;box-shadow:0 0 16px #ffe066}
+@keyframes lkbob{50%{transform:translateY(3px)}} @keyframes lkbite{50%{transform:translateY(10px) rotate(12deg)}}
+#mg .lkt{position:absolute;left:10%;right:10%;bottom:14%;height:22px;background:#0b0e08cc;border:2px solid #fff6d8;border-radius:11px;overflow:hidden;visibility:hidden}
+#mg .lkt i{position:absolute;left:0;top:0;bottom:50%;background:#f0c860;transition:width .05s}
+#mg .lkt b{position:absolute;left:0;top:50%;bottom:0;background:#9fe060}
+#mg .lkt.red i{background:#e0644c}
+#mg .lkt::after{content:'';position:absolute;left:85%;top:0;height:50%;width:2px;background:#e0644c}
+#mg .lkm{position:absolute;left:50%;top:12%;transform:translateX(-50%);font:900 16px/1.2 var(--disp,system-ui);color:#fff6d8;text-shadow:0 2px 6px #000;white-space:nowrap}
+#mg .dv{position:absolute;inset:0;background-size:cover;background-position:center;touch-action:none}
+#mg .dv.shake{animation:quzap .25s infinite}
+#mg .dvp{position:absolute;left:10px;top:12%;bottom:28%;width:14px;background:#0b0e08aa;border:2px solid #0b0e08;border-radius:8px;display:flex;align-items:flex-end;overflow:visible}
+#mg .dvp i{display:block;width:100%;background:linear-gradient(#ff3a3a,#e0644c);border-radius:6px}
+#mg .dvp b{position:absolute;left:20px;top:-4px;font:900 14px/1 system-ui;color:#fff6d8;text-shadow:0 2px 4px #000;white-space:nowrap}
+#mg .dvk{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(#ff3a3a,#ff3a3a00 70%);box-shadow:0 0 10px #ff3a3a;cursor:pointer}
+#mg .dvk::before{content:'✕';position:absolute;inset:0;text-align:center;font:900 18px/30px system-ui;color:#fff}
+#mg .dvo{position:absolute;width:20%;max-width:120px;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 6px #000a);touch-action:none;cursor:grab}
+#mg .dvo.drag{filter:drop-shadow(0 0 10px #5aa8ff);outline:2px dashed #5aa8ff}
+#mg .dvo.used{opacity:.85;filter:drop-shadow(0 0 8px #9fe060);pointer-events:none}
+#mg .dvz{position:absolute;left:55%;right:5%;top:15%;bottom:38%;border:2px dashed #5aa8ff66;border-radius:10px;pointer-events:none}
+/* скрытый слой в сцене */
+.s3hid{position:absolute;width:34px;height:34px;border-radius:50%;background:#8a8a8a;opacity:.55;display:flex;align-items:center;justify-content:center;font:900 16px/1 system-ui;color:#3a3a3a;cursor:pointer;z-index:3;transform:translate(-50%,-50%)}
+.s3hid::after{content:'';position:absolute;width:26px;height:2px;background:#3a3a3a;transform:rotate(-35deg)}
+.s3hid.got{animation:hidgo .6s forwards} @keyframes hidgo{to{opacity:0;transform:translate(-50%,-50%) scale(2)}}
+/* сжатие арены М.А.К.С. */

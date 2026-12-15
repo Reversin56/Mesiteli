@@ -183,7 +183,7 @@ function mkFoe(G,key,x,y){
 function edge(G){ const a=field(), s=Math.floor(Math.random()*3);
   if(s===0) return [a.x+10,rnd(a.y+a.h*.2,a.y+a.h)]; if(s===1) return [a.x+a.w-10,rnd(a.y+a.h*.2,a.y+a.h)]; return [rnd(a.x,a.x+a.w),a.y+10]; }
 function spawnWave(G){
-  const w=G.cfg.waves[G.wave]; if(!w) return false;
+  const w=(G.cfg.waves||[])[G.wave]; if(!w) return false;
   for(let i=0;i<w.n;i++){ const k=pick(w.keys||G.cfg.adds); const [x,y]=edge(G); setTimeout(()=>{ if(A===G&&!G.over) mkFoe(G,k,x,y); },i*450); }
   G.waveLeft=w.n; flash(G,w.t||('ВОЛНА '+(G.wave+1)));
   if(w.say) say(G,w.say[0],w.say[1]);
@@ -220,6 +220,9 @@ function bossAttack(G,b){
 function bossTick(G,dt){
   const b=G.boss; if(!b||b.gone) return;
   if(b.flash>0) b.flash-=dt;
+  if(b.hp<=0&&!b.dead&&G.cfg.stages&&(G.stI||0)<G.cfg.stages.length-1){ b.dead=1; b.gone=1; G.bullets=[]; G.marks=[]; G.fires=[]; G.foes.forEach(f=>f.hp=0); boom(G,b.x,b.y-b.h*.4); G.shake=14; sfxBig(); haptic();
+    G.stI=(G.stI||0)+1; const st=G.cfg.stages[G.stI]; Object.assign(G.cfg,st); flash(G,st.stageT||'СЛЕДУЮЩИЙ','#ff8a70');
+    setTimeout(()=>{ if(A!==G||G.over) return; G.boss=null; mkBoss(G); if(st.say) say(G,st.say[0],st.say[1]); if(st.onStage) st.onStage(G); },1500); return; }
   if(b.hp<=0){ if(!b.dead){ b.dead=1; G.bullets=[]; G.marks=[]; G.foes.forEach(f=>f.hp=0); el().querySelectorAll('.aphase').forEach(x=>x.remove()); boom(G,b.x,b.y-b.h*.4); G.ko=1.4; G.slow=1.2; haptic(); flash(G,G.cfg.winFlash||'НОКАУТ','#9fe060'); setTimeout(()=>end(G,true),1900); } return; }
   const endAt=G.cfg.endAt||0; if(endAt&&b.hp<=b.max*endAt){ b.hp=b.max*endAt; if(!b.dead){ b.dead=1; G.bullets=[]; G.marks=[]; G.ko=1.4; G.slow=1.2; flash(G,G.cfg.winFlash||'ЗВОНОК','#9fc2d8'); setTimeout(()=>end(G,true),1900); } return; }
   const ph=b.hp<=b.max*.33?3:b.hp<=b.max*.66?2:1;

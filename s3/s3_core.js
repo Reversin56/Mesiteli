@@ -215,7 +215,8 @@ window.cash3=function(n,why){ const s=S3(); s.money+=n; saveST(); toast2('+'+n+'
 /* ── бой серии 3: апгрейды из лавки, бонусное сердце, деньги за победу ── */
 window.fight3=function(cfg, after){
   const s=S3(), up=s.up;
-  const c=Object.assign({hp:6,team:s.team.slice(0,2),pohuy:s.pohuy>=PMAX,cert:!!s.cert},cfg);
+  const c=Object.assign({hp:6,team:s.team.slice(0,2),pohuy:s.pohuy>=PMAX||!!s.noPillow,cert:!!s.cert},cfg);
+  if(c.giga&&!c._gw){ c._gw=1; const ot=c.onTick; c.onTick=function(G,dt){ if(!G.giga&&G.me&&G.me.hp>0&&G.me.hp<=1){ G.giga=1; ARC3.heal(G,2); G.me.inv=2; ARC3.flash(G,'ГИГАЧАД','#d8d8d8'); ARC3.say(G,'Гигачад','*кивает*'); } if(ot) ot.call(this,G,dt); }; }
   c.hp=(c.hp||6)+(up.aptechka?1:0)+(s.heart?1:0);
   if(up.stelki) c.spdK=(c.spdK||1)*1.15;
   if(up.podushka) c.ultK=(c.ultK||1)*.75;
