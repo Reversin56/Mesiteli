@@ -333,13 +333,13 @@ const ghostFade=L2=>i=>{ const ov=document.querySelector('.s3ov.ghosts'); if(ov)
 const ghostScene=()=>ghostKeys().length&&s3().ending!=='nikto';
 /* выжил только Паша: пародия на «Возвращение джедая» — мангал, праздник, призраки в темноте сада (Arseniy) */
 const jedi=()=>s3().ending==='odin'&&alive('pasha');
-S2(()=>{ if(!ghostScene()||!jedi()){ next(); return; } sc3('s3-dacha-mangal',T3.j_mangal); });
-S2(()=>{ if(!ghostScene()||!jedi()){ next(); return; } sc3('s3-dacha-prazdnik',T3.j_prazdnik); });
+S2(()=>{ if(!ghostScene()||!jedi()){ next(); return; } sc3('s3-dacha-mangal',T3.jd_mangal); });
+S2(()=>{ if(!ghostScene()||!jedi()){ next(); return; } sc3('s3-dacha-prazdnik',T3.jd_prazdnik); });
 S2(()=>{ if(!ghostScene()){ next(); return; } const GK=ghostKeys();
   if(!jedi()){ const P=alive('pasha'), L2=ghostLines(GK); sc3(P?'s3-dacha-prizraki':'s3-dacha-prizraki-vecher',L2,{overlay:ovGhosts(GK,P?[12,54,29,38]:[33,44,43,31]),onLine:ghostFade(L2)}); return; }
-  const G=glist(GK); let L2=T3.j_vhod.concat(sub(T3.j_stoyat,{Ghosts:G.charAt(0).toUpperCase()+G.slice(1)}));
-  if(GK.includes('seryoga')) L2.push(T3.j_seryoga); if(GK.includes('misha')) L2.push(T3.j_misha); if(GK.includes('andrey')) L2.push(T3.g_andrey);
-  L2=L2.concat(T3.j_tost,[T3.j_uhod]);
+  const G=glist(GK); let L2=T3.jd_vhod.concat(sub(T3.jd_stoyat,{Ghosts:G.charAt(0).toUpperCase()+G.slice(1)}));
+  if(GK.includes('seryoga')) L2.push(T3.jd_seryoga); if(GK.includes('misha')) L2.push(T3.jd_misha); if(GK.includes('andrey')) L2.push(T3.g_andrey);
+  L2=L2.concat(T3.jd_tost,[T3.jd_uhod]);
   const ov=ovGhosts(GK,[14,50,30,36]); ov.cls='ghosts jedi';
   sc3('s3-dacha-prizraki-noch',L2,{overlay:ov,onLine:ghostFade(L2)}); });
 S2(()=>{ const s=s3(); if(!alive('pasha')||s.ending==='odin'){ next(); return; } sc3('s3-gena-klyuchi',T3.d_klyuchi); });

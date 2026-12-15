@@ -30,7 +30,7 @@ L('s3-akt1');
 S2(()=>{ const alive=IMP3().andreyAlive;
   chain3([
     alive?['s3-andrey-binty',T3.a_spared]:['s3-andrey-v-prostyne',T3.a_killed],
-    ['s3-sdelka',T3.a_sdelka]
+    ['s3-sdelka',T3.a_sdelka.map(l=>l==='@open'?T3.a_sdelka_open[alive?'spared':'killed']:l)]
   ],next); });
 
 /* рейд: выбраться из школы */
